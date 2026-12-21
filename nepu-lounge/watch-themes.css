@@ -1,0 +1,107 @@
+/* One palette for the document and both shadow roots. The native player
+   keeps its dark controls, even in the light theme. */
+html.nl-enabled[data-nf-theme] {
+  --nl-surface: #1b1b21;
+  --nl-on-accent: #101015;
+  --nl-scheme: dark;
+  --nl-hover: color-mix(in srgb, var(--nl-red) 11%, var(--nl-surface));
+  --nl-wash: color-mix(in srgb, var(--nl-red) 10%, transparent);
+}
+html.nl-enabled[data-nf-theme="midnight"] {
+  --nl-base: #090a14; --nl-surface: #191b2e; --nl-text: #f9f9ff;
+  --nl-soft: #b9bcd6; --nl-edge: #373b55; --nl-red: #b4b1ff;
+}
+html.nl-enabled[data-nf-theme="paper"] {
+  --nl-base: #fbfbf8; --nl-surface: #fff; --nl-text: #171923;
+  --nl-soft: #505365; --nl-edge: #d3d4dc; --nl-red: #3242bf;
+  --nl-on-accent: white; --nl-scheme: light; color-scheme: light;
+}
+html.nl-enabled[data-nf-theme="orbit"] {
+  --nl-base: #07130e; --nl-surface: #12291d; --nl-text: #f1fff5;
+  --nl-soft: #aeccba; --nl-edge: #30513f; --nl-red: #b7fa65;
+}
+html.nl-enabled[data-nf-theme="flare"] {
+  --nl-base: #11080c; --nl-surface: #2a141a; --nl-text: #fff7f3;
+  --nl-soft: #dcbabf; --nl-edge: #563037; --nl-red: #ff5a63;
+}
+html.nl-enabled[data-nf-theme="tide"] {
+  --nl-base: #051420; --nl-surface: #0d293b; --nl-text: #f1fcff;
+  --nl-soft: #accbd9; --nl-edge: #255165; --nl-red: #67e0ef;
+}
+html.nl-enabled[data-nf-theme="lilac"] {
+  --nl-base: #170f21; --nl-surface: #2d1c3d; --nl-text: #fff6ff;
+  --nl-soft: #d7bbdf; --nl-edge: #533860; --nl-red: #f4b4ed;
+}
+
+html.nl-enabled.nl-watching[data-nf-theme]:not([data-nf-theme="classic"],.nl-cinema) body {
+  background-image: radial-gradient(ellipse 80vw 50vh at 84% 0%,var(--nl-wash),transparent) !important;
+  background-repeat: no-repeat !important;
+}
+html.nl-enabled[data-nf-theme="midnight"].nl-watching:not(.nl-cinema) body {
+  background-image:
+    radial-gradient(circle at 17px 22px,#c9ceff52 0.8px,transparent 1.3px),
+    radial-gradient(circle at 35px 64px,#f9edbc30 1px,transparent 1.6px),
+    radial-gradient(ellipse 70vw 45vh at 84% 0%,#5552ad2b,transparent) !important;
+  background-size: 137px 161px, 211px 197px, auto !important;
+  background-repeat: repeat, repeat, no-repeat !important;
+}
+html.nl-enabled[data-nf-theme]:not([data-nf-theme="classic"]) #nl-watch-tools .nl-ident strong {
+  color: var(--nl-text);
+}
+html.nl-enabled[data-nf-theme]:not([data-nf-theme="classic"]) #nl-watch-tools [data-watch] {
+  color: var(--nl-text) !important; background: var(--nl-surface); border-color: var(--nl-edge);
+}
+html.nl-enabled[data-nf-theme]:not([data-nf-theme="classic"]) #nl-watch-tools [data-watch]:is(:hover,:focus-visible,[aria-pressed=true],[aria-expanded=true]) {
+  background: var(--nl-hover); border-color: var(--nl-red);
+}
+html.nl-enabled[data-nf-theme]:not([data-nf-theme="classic"]) #nl-watch-tools [data-watch=next]:any-link {
+  color: var(--nl-on-accent) !important; background: var(--nl-red); border-color: transparent;
+}
+html.nl-enabled[data-nf-theme]:not([data-nf-theme="classic"]) #nl-watch-tools [data-watch=next]:hover { filter: brightness(1.1); }
+html.nl-enabled[data-nf-theme] #nl-watch-tools [data-watch=next] small {
+  color: inherit; border-color: color-mix(in srgb,currentColor 25%,transparent);
+}
+html.nl-enabled[data-nf-theme="paper"] :is(.app-content,main,.nl-content) :is(textarea,select,.form-control) {
+  background-color: var(--nl-surface); color: var(--nl-text);
+}
+html.nl-enabled[data-nf-theme="paper"] :is(.breadcrumb a:hover,.breadcrumb .active),
+html.nl-enabled[data-nf-theme="paper"] :is(.nav-tabs,[role=tablist]) :is(.nav-link,[role=tab]):is(.active,[aria-selected=true],:hover) {
+  color: var(--nl-red) !important;
+}
+html.nl-enabled[data-nf-theme="paper"] :is(.nl-episode,.nl-next,
+  :is([role=tabpanel],.tab-pane,.episodes,.list-episodes,.episode-list) a:is([href*="/episode/"],[href*="/show/"],[href*="/watch/"])) {
+  color: var(--nl-text) !important; background: var(--nl-surface) !important; border-color: var(--nl-edge) !important;
+}
+html.nl-enabled[data-nf-theme="paper"] :is(.nl-episode,.nl-next,
+  :is([role=tabpanel],.tab-pane,.episodes,.list-episodes,.episode-list) a):is(:hover,:focus-visible) {
+  background: var(--nl-hover) !important; border-color: var(--nl-red) !important; color: var(--nl-text) !important;
+}
+html.nl-enabled[data-nf-theme="paper"] :is(#nl-watch-tools [data-watch],.nl-episode,.nl-next,[role=tabpanel] a,[role=tab]):focus-visible {
+  outline-color: var(--nl-red) !important;
+}
+html.nl-enabled[data-nf-theme="paper"] :is(#oframeplayer,.plyr,.video-js):not(:fullscreen,.nl-stage) {
+  box-shadow: 0 12px 42px #20204224,0 0 0 1px #11142a24;
+}
+
+/* These selectors only apply when this sheet is linked from the sidebar. */
+:host(#nl-recommendations) section {
+  color-scheme: var(--nl-scheme); color: var(--nl-text); scrollbar-color: var(--nl-edge) transparent;
+}
+:host(#nl-recommendations) :focus-visible { outline-color: var(--nl-red); }
+:host(#nl-recommendations) :is(.heading>a,.auto,.description span,.description em,.tools button,.load,p) {
+  color: var(--nl-soft);
+}
+:host(#nl-recommendations) :is(.heading>a,.auto,article>a,.tools button):hover { color: var(--nl-red); }
+:host(#nl-recommendations) .next+.heading { border-color: var(--nl-edge); }
+:host(#nl-recommendations) :is(.next,.picks button,.more,.tools [data-save]) {
+  color: var(--nl-text); background: var(--nl-surface); border: 0; box-shadow: inset 0 0 0 1px var(--nl-edge);
+}
+:host(#nl-recommendations) :is(.next,.picks button,.more,.tools button):hover {
+  background: var(--nl-hover); color: var(--nl-text);
+}
+:host(#nl-recommendations) .auto[aria-checked=true] i,
+:host(#nl-recommendations) :is(.picks button,.tools button)[aria-pressed=true] {
+  background: var(--nl-red); color: var(--nl-on-accent); box-shadow: none;
+}
+:host(#nl-recommendations) .auto[aria-checked=true] i::after { background: var(--nl-on-accent); }
+:host(#nl-recommendations) .thumb { color: white; }

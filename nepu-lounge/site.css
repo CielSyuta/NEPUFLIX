@@ -1,0 +1,458 @@
+/* The two shadow roots carry their own controls. Empty areas pass input to Nepu. */
+:is(#nl-app, #nl-screen)[data-nl-owned] {
+  all: initial;
+  display: block !important;
+  position: fixed !important;
+  box-sizing: border-box;
+  isolation: isolate;
+  pointer-events: none !important;
+  color-scheme: dark;
+  color: white;
+  font: 400 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  direction: ltr;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+#nl-app[data-nl-owned] { inset: 0 !important; z-index: 2147483647 !important; }
+/* The player supplies the screen rectangle inline, including during scrolling. */
+#nl-screen[data-nl-owned] {
+  container: playback / size;
+  z-index: 2147483646 !important;
+}
+:is(#nl-app, #nl-screen)[data-nl-owned][hidden],
+html:not(.nl-enabled) #nl-watch-tools[data-nl-owned],
+#nl-watch-tools[hidden], #nl-watch-tools [hidden] { display: none !important; }
+
+/* A library overlay must never tear down a playing video or disable live search. */
+html.nl-app-active, html.nl-app-active body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+html.nl-enabled {
+  color-scheme: dark;
+  --nl-base: #0b0b0d;
+  --nl-text: #f8f8f9;
+  --nl-soft: #b5b5be;
+  --nl-red: #fa3045;
+  --nl-edge: rgb(255 255 255 / .11);
+  --nl-nav: 76px;
+  --nl-gutter: clamp(20px, 4.5vw, 92px);
+  scroll-padding-top: calc(var(--nl-nav) + 16px);
+  background: var(--nl-base) !important;
+}
+html.nl-enabled body {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding-top: var(--nl-nav) !important;
+  margin: 0 !important;
+  background: var(--nl-base) !important;
+  color: var(--nl-text) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+/* Keep the native search box connected and measurable for the site's input handlers. */
+html.nl-enabled :is(.nl-native-header, .app-header, body > header, .app > header) {
+  position: fixed !important;
+  top: -150vh !important;
+  left: 0 !important;
+  right: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.nl-enabled :is(.nl-native-sidebar, .app-sidebar, .app-wrap > aside, body > aside:has(a[href="/shows"])) {
+  display: none !important;
+}
+html.nl-enabled :is(.app, .app-container, .app-wrap, .app-body, .app-main, .app-content, .nl-layout) {
+  background: transparent !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  padding-top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+}
+html.nl-enabled :is(.app-content, .nl-content, body > main, .app-wrap > main, .app-main > main) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100% !important;
+  max-width: 2100px !important;
+  padding-inline: var(--nl-gutter) !important;
+  padding-top: 12px !important;
+  margin-inline: auto !important;
+}
+html.nl-enabled :is(.app-content, .nl-content) :is(.nl-content, .app-content) { padding-inline: 0 !important; }
+
+html.nl-enabled :is(.app-content, main, .nl-content) :is(h1, h2, h3, .app-heading, .movie-title, .video-title) {
+  color: var(--nl-text);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+html.nl-enabled :is(.app-content, main, .nl-content) h1 { font-size: clamp(26px, 2.8vw, 48px); }
+html.nl-enabled .breadcrumb {
+  background: transparent !important;
+  padding: 12px 0 8px !important;
+  font-size: 13px;
+  line-height: 1.6;
+}
+html.nl-enabled .breadcrumb :is(a, li), html.nl-enabled .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--nl-soft) !important;
+}
+html.nl-enabled .breadcrumb a:hover, html.nl-enabled .breadcrumb .active { color: white !important; }
+html.nl-enabled :is(.app-content, main, .nl-content) :is(textarea, select, .form-control) {
+  border: 1px solid var(--nl-edge);
+  border-radius: 9px;
+  background-color: #202024;
+  color: var(--nl-text);
+}
+html.nl-enabled :is(.list-movie, .list-item, .movie-poster, .poster, .list-show) img {
+  border-radius: 10px;
+}
+html.nl-enabled :is(button, a):is(#videoSource, #shareDropdown, #autoplayToggle, #nepuSubtitleToggle,
+  #browserFullscreenToggle, #nepuSubtitleFloatToggle) {
+  border-radius: 9px !important;
+  background-color: rgb(255 255 255 / .08) !important;
+  border: 1px solid var(--nl-edge) !important;
+  color: var(--nl-text) !important;
+  font: 600 13px/1.45 system-ui, sans-serif;
+}
+html.nl-enabled :is(button, a):is(#videoSource, #shareDropdown, #autoplayToggle, #nepuSubtitleToggle,
+  #browserFullscreenToggle, #nepuSubtitleFloatToggle):hover {
+  background-color: rgb(255 255 255 / .16) !important;
+}
+
+/* Center the watch column and retire the second set of navigation links. */
+html.nl-enabled.nl-watching :is(nav[aria-label="breadcrumb" i],.breadcrumb),
+html.nl-enabled.nl-watching:not(.nl-options-open):has(#nl-watch-tools) .nl-source-options:not(:has(#nl-watch-tools,video,iframe,#oframeplayer)) {
+  display:none !important;
+}
+html.nl-enabled.nl-watching .nl-watch-shell {
+  box-sizing:border-box !important;
+  max-width:none !important;
+  width:100% !important;
+  padding:0 !important;
+  margin:0 auto !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  justify-content:center !important;
+}
+html.nl-enabled.nl-watching .nl-watch-content {
+  box-sizing:border-box !important;
+  width:min(92vw, max(980px, calc(177.78dvh - 355px)), 1800px) !important;
+  max-width:100% !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  flex:0 1 auto !important;
+  float:none !important;
+  grid-column:1 / -1 !important;
+}
+#nl-watch-tools [data-watch=options],#nl-watch-tools [data-watch=cc] { width:44px; padding-inline:0; flex:0 0 44px; }
+#nl-watch-tools [data-watch=cc][aria-pressed=true] { box-shadow:inset 0 -3px var(--nl-red); }
+#nl-watch-tools [data-watch=options][aria-expanded=true] { background:#ffffff35; }
+
+/* The episode toolbar lives outside the site's aspect-ratio wrapper. */
+html.nl-enabled #nl-watch-tools {
+  all: initial;
+  container: nl-watch / inline-size;
+  position: relative;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(16px, 1.6vw, 28px) 0;
+  text-align: left;
+  color: var(--nl-text);
+  font: 500 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#nl-watch-tools *, #nl-watch-tools *::before, #nl-watch-tools *::after { box-sizing: border-box; }
+#nl-watch-tools .nl-ident {
+  flex: 1 1 190px;
+  min-width: 0;
+  margin-right: auto;
+  padding-right: 12px;
+}
+#nl-watch-tools .nl-ident strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: white;
+  font: 720 clamp(19px, 1.5vw, 29px)/1.18 system-ui, sans-serif;
+  letter-spacing: -.03em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#nl-watch-tools .nl-ident span {
+  display: block;
+  color: var(--nl-soft);
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+#nl-watch-tools .nl-ident span::before {
+  content: "";
+  display: inline-block;
+  height: 11px;
+  width: 3px;
+  border-radius: 2px;
+  margin-right: 8px;
+  background: var(--nl-red);
+  vertical-align: -1px;
+}
+#nl-watch-tools [data-watch] {
+  appearance: none;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 11px 16px;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid var(--nl-edge);
+  background: rgb(255 255 255 / .09);
+  color: var(--nl-text) !important;
+  box-shadow: none;
+  font: 630 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-decoration: none !important;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .16s, border-color .16s, transform .16s;
+}
+#nl-watch-tools [data-watch]:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / .19);
+  border-color: rgb(255 255 255 / .25);
+}
+#nl-watch-tools [data-watch]:active { transform: scale(.97); }
+#nl-watch-tools [data-watch=save][aria-pressed=true] { background: #333339; }
+#nl-watch-tools [data-watch=theater] { width: 44px; padding-inline: 0; }
+#nl-watch-tools [data-watch=stock] { color: #d2d2d9 !important; font-size: 12px; padding-inline: 12px; }
+#nl-watch-tools [data-watch=next] {
+  background: #fff;
+  border-color: transparent;
+  color: #101013 !important;
+  font-weight: 730;
+  letter-spacing: -.015em;
+}
+#nl-watch-tools [data-watch=next]:is(:hover, :focus-visible) { background: #e2e2e6; }
+#nl-watch-tools [data-watch=next] small {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
+  border-left: 1px solid #0003;
+  padding-left: 9px;
+  color: #49494f;
+}
+#nl-watch-tools svg.ico {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+  pointer-events: none;
+}
+#nl-watch-tools [data-watch=next] svg.ico { width: 18px; height: 18px; }
+@container nl-watch (max-width: 940px) {
+  #nl-watch-tools .nl-ident { flex-basis: 100%; padding: 0 0 5px; }
+  #nl-watch-tools [data-watch] { padding-inline: 12px; }
+  #nl-watch-tools [data-watch=theater] { padding-inline: 0; }
+}
+@container nl-watch (max-width: 660px) {
+  #nl-watch-tools [data-watch] { flex: 1 1 auto; font-size: 13px; padding-inline: 10px; }
+  #nl-watch-tools [data-watch=stock] { font-size: 12px; }
+  #nl-watch-tools [data-watch=theater] { flex: 0 0 44px; }
+}
+@container nl-watch (max-width: 460px) {
+  #nl-watch-tools [data-watch=save], #nl-watch-tools [data-watch=episodes] { flex-basis: calc(50% - 6px); }
+  #nl-watch-tools [data-watch=next] { flex-basis: 100%; }
+}
+
+/* The site owns season switching, active tabs and the player DOM. */
+html.nl-enabled :is(.nav-tabs, [role=tablist]):has([id^="season-"]) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 28px 0 15px;
+  padding: 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--nl-edge) !important;
+  scrollbar-width: thin;
+}
+html.nl-enabled :is(.nav-tabs, [role=tablist]) :is(.nav-link, [role=tab]) {
+  white-space: nowrap;
+  background: transparent !important;
+  color: var(--nl-soft) !important;
+  padding: 14px 18px !important;
+  border: none !important;
+  font-weight: 650;
+}
+html.nl-enabled :is(.nav-tabs, [role=tablist]) :is(.nav-link, [role=tab]):is(.active, [aria-selected=true], :hover) {
+  color: white !important;
+  box-shadow: inset 0 -3px var(--nl-red) !important;
+}
+html.nl-enabled :is([role=tabpanel], .tab-pane, .episodes, .list-episodes, .episode-list)
+  :is(.row, .list-group):has(a[href*="/episode/"]):not([hidden]) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+  margin: 0 !important;
+}
+html.nl-enabled :is([role=tabpanel], .tab-pane, .episodes, .list-episodes, .episode-list)
+  :is(.row, .list-group):has(a[href*="/episode/"]) > :is([class*="col-"], .list-group-item) {
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  background: transparent;
+  border: 0;
+}
+html.nl-enabled :is(.nl-episode, .nl-next,
+  :is([role=tabpanel], .tab-pane, .episodes, .list-episodes, .episode-list) a:is([href*="/episode/"], [href*="/show/"], [href*="/watch/"])) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 66px;
+  margin: 4px 0;
+  padding: 14px 18px !important;
+  border: 1px solid rgb(255 255 255 / .055) !important;
+  border-radius: 11px !important;
+  background: rgb(255 255 255 / .045) !important;
+  color: #e9e9ed !important;
+  font-weight: 550;
+  text-decoration: none !important;
+  transition: background .18s, border-color .18s;
+}
+html.nl-enabled :is(.nl-episode, .nl-next, :is([role=tabpanel], .tab-pane, .episodes, .list-episodes, .episode-list) a)
+  :is(img, .media-cover) { border-radius: 7px; max-width: min(36%, 156px); object-fit: cover; }
+html.nl-enabled :is(.nl-episode, .nl-next, :is([role=tabpanel], .tab-pane, .episodes, .list-episodes, .episode-list) a):is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / .105) !important;
+  border-color: rgb(255 255 255 / .17) !important;
+  color: white !important;
+}
+html.nl-enabled :is(.nl-episode, :is([role=tabpanel], .tab-pane, .episodes, .list-episodes, .episode-list) a):is(.active, [aria-current=page]) {
+  box-shadow: inset 3px 0 var(--nl-red);
+}
+html.nl-enabled :is(#nl-watch-tools [data-watch], .nl-episode, .nl-next, [role=tabpanel] a, [role=tab]):focus-visible {
+  outline: 3px solid white !important;
+  outline-offset: 3px;
+}
+html.nl-enabled .nl-next { justify-content: flex-end; margin: 16px 0; }
+html.nl-enabled :is(#oframeplayer, .video-js, .plyr):not(:fullscreen, .nl-stage) {
+  border-radius: 12px;
+  background-color: #000;
+  box-shadow: 0 18px 70px #0006;
+}
+html.nl-enabled .nl-stock { display: none !important; }
+#nl-recommendations[data-nl-owned] { display:block; box-sizing:border-box; min-width:0; width:100%; }
+html:not(.nl-enabled) #nl-recommendations[data-nl-owned],
+html.nl-cinema #nl-recommendations[data-nl-owned],
+html:has(:fullscreen) #nl-recommendations[data-nl-owned] { display:none !important; }
+@media(min-width:1120px) {
+  html.nl-enabled.nl-watching:not(.nl-cinema) .nl-suggest-layout {
+    --nl-aside:clamp(336px,24vw,525px);
+    --nl-split:clamp(22px,2.2vw,50px);
+    position:relative !important;
+    box-sizing:border-box !important;
+    width:min(93vw,2320px) !important;
+    margin-inline:auto !important;
+    padding-right:calc(var(--nl-aside) + var(--nl-split)) !important;
+    overflow:visible !important;
+  }
+  .nl-suggest-layout > #nl-recommendations[data-nl-owned] {
+    position:absolute !important; inset:0 0 0 auto; width:var(--nl-aside);
+    z-index:2; pointer-events:none;
+  }
+  .nl-suggest-layout #nl-watch-tools { gap:8px; }
+  .nl-suggest-layout #nl-watch-tools [data-watch] { font-size:13px; padding-inline:12px; }
+  .nl-suggest-layout #nl-watch-tools :is([data-watch=theater],[data-watch=cc],[data-watch=options]) { padding-inline:0; }
+}
+
+/* Cinema mode uses the existing video and caption tree at viewport size. */
+html.nl-enabled.nl-cinema, html.nl-enabled.nl-cinema body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  background: black !important;
+}
+html.nl-enabled.nl-cinema .nl-film-path {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  perspective: none !important;
+  will-change: auto !important;
+  contain: none !important;
+  container-type: normal !important;
+  content-visibility: visible !important;
+  isolation: auto !important;
+  mix-blend-mode: normal !important;
+  clip-path: none !important;
+  clip: auto !important;
+  opacity: 1 !important;
+  z-index: auto !important;
+}
+html.nl-enabled.nl-cinema .nl-film-path:not(body) {
+  position: static !important;
+  overflow: visible !important;
+}
+html.nl-enabled.nl-cinema .nl-stage {
+  box-sizing: border-box !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483644 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: black !important;
+  overflow: hidden !important;
+}
+html.nl-enabled.nl-cinema .nl-stage div:has(video),
+html.nl-enabled.nl-cinema .nl-stage video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  inset: 0 !important;
+}
+html.nl-enabled.nl-cinema :is(video.nl-stage, .nl-stage video) {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #000 !important;
+}
+
+@media (max-width: 699px) {
+  html.nl-enabled { --nl-nav: 62px; --nl-gutter: clamp(12px, 3.5vw, 22px); }
+  html.nl-enabled #nl-watch-tools { gap: 8px; }
+  html.nl-enabled .breadcrumb { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.nl-enabled :is(#nl-watch-tools [data-watch], .nl-episode, .nl-next, [role=tabpanel] a) {
+    transition: none !important;
+  }
+}

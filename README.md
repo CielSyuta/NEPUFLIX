@@ -6,7 +6,7 @@ NEPUFLIX gives Nepu a dedicated viewing window with personal shelves, profiles, 
 
 ## Start watching
 
-1. Sign in to GitHub with an account that has access to this private repository. Open the [Windows 11 installer](distribution/NEPUFLIX-Setup-6.0.0.exe) and click **Download raw file**.
+1. Sign in to GitHub with an account that has access to this private repository. [Download the Windows 11 installer](https://github.com/CielSyuta/NEPUFLIX/releases/download/v6.0.0/NEPUFLIX-Setup-6.0.0.exe). You can also find it under **Assets** on the [6.0.0 release page](https://github.com/CielSyuta/NEPUFLIX/releases/tag/v6.0.0).
 2. Run **NEPUFLIX-Setup-6.0.0.exe**. Choose **Browse** to pick your drive and installation folder. The installer and launcher are unsigned. Review the [build instructions](docs/WINDOWS.md#rebuild) if you prefer to compile your own copy.
 3. Open **NEPUFLIX** from the Windows Start menu. Select a browser. Brave is recommended. Click **Open extension folder** to locate the installed `nepu-lounge` folder.
 4. Click **Extensions** in the launcher. Enable **Developer mode**, choose **Load unpacked**, and select the folder containing `manifest.json`. Do this once for each browser profile you use.

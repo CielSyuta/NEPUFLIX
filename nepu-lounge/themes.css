@@ -1,0 +1,160 @@
+/* The document palette in watch-themes.css crosses the shadow boundary.
+   Expose the same colors to every viewer preference panel. */
+.app {
+  --nf-surface: var(--nl-surface,#1b1b21);
+  --nf-fg: var(--nl-text,#f9f9fa);
+  --nf-muted: var(--nl-soft,#b2b3bb);
+  --nf-accent: var(--nl-red,#fa3045);
+  --nf-line: var(--nl-edge,#ffffff21);
+  --nf-ink: var(--nl-on-accent,#101015);
+  --nf-hover: var(--nl-hover,#32323b);
+  --nf-mist: color-mix(in srgb,var(--base) 91%,transparent);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) {
+  --base: var(--nl-base,#0b0b0d); --dim: var(--nf-muted); --red: var(--nf-accent);
+  color: var(--nf-fg); color-scheme: var(--nl-scheme,dark);
+  --nf-atmosphere: radial-gradient(ellipse 74vw 43vh at 92% 0%,var(--nl-wash),transparent);
+}
+
+/* Small ink drawings, kept separate from the film art. Each tile has a
+   different rhythm so rows and posters never acquire a repeating overlay. */
+.app[data-nf-theme="midnight"] {
+  --nf-stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 42'%3E%3Cg stroke='%23c4c4ff' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='2.3' d='M14 3l9 11 15-4-8 13 8 11-14-3-11 8 1-14L2 18l14-3z'/%3E%3Cpath stroke-width='1.65' d='M23 22c4-3 2 4-2 2s-2-8 3-7 6 10-1 11-10-5-7-10M34 3v4m-2-2h4M8 29v6m-3-3h6'/%3E%3C/g%3E%3C/svg%3E");
+  --nf-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='485'%3E%3Cg stroke='%23a7aeff' stroke-opacity='.29' stroke-width='1.4' stroke-linejoin='round' fill='none'%3E%3Cpath d='M664 51l7 11 15-3-10 11 6 13-13-6-11 9 2-14-12-7 14-1zM670 68q5 1 1 4t-5-3 8-4'/%3E%3Cpath d='M107 377l4 12 10 2-10 4-2 15-4-15-10-2 10-4zM122 369v11m-5-6h10M78 398v8m-4-4h8M353 172l5 8 9 1-7 5 1 10-7-7-8 3 4-8-5-8 8 3zM531 337q1 12 10 12-9 1-10 12-1-11-10-12 9 0 10-12Z'/%3E%3C/g%3E%3Cg fill='%23c4c4ff' fill-opacity='.48'%3E%3Ccircle cx='643' cy='79' r='2'/%3E%3Ccircle cx='692' cy='39' r='1.5'/%3E%3Ccircle cx='325' cy='161' r='1.4'/%3E%3Ccircle cx='506' cy='362' r='1.9'/%3E%3C/g%3E%3C/svg%3E");
+  --nf-atmosphere:
+    radial-gradient(circle at 20px 92px,#c7d6ff75 .7px,transparent 1.3px) 0 0 / 118px 133px,
+    radial-gradient(circle at 11px 34px,#ede6ff4d .9px,transparent 1.7px) 0 0 / 201px 181px,
+    radial-gradient(ellipse 83vw 53vh at 86% 0%,#37336b65,transparent),
+    radial-gradient(ellipse 52vw 58vh at 5% 100%,#1e285036,transparent);
+}
+.app[data-nf-theme="paper"] {
+  --round: 9px;
+  --nf-stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 42'%3E%3Cg stroke='%2321274d' stroke-width='2.5' stroke-linejoin='round' fill='white'%3E%3Cpath d='M7 14L2 5q8-1 12 5Q22 7 29 11L41 3l-3 15-4 13-11 8-12-6-5-14z'/%3E%3Cpath d='M11 24l5 5 5-5 5 6 6-7M16 17v4m11-5v5'/%3E%3C/g%3E%3C/svg%3E");
+  --nf-atmosphere: radial-gradient(circle,#30365b1a .9px,transparent 1.1px) 2px 3px / 19px 19px;
+}
+.app[data-nf-theme="orbit"] {
+  --round: 18px;
+  --nf-stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 42'%3E%3Cg stroke='%23b7fa65' fill='none' stroke-width='2.7' stroke-linejoin='round'%3E%3Cpath d='M35 21A13 13 0 1 0 9 21a13 13 0 1 0 26 0Z'/%3E%3Cellipse cx='22' cy='21' rx='21.5' ry='5.5' transform='rotate(-30 22 21)'/%3E%3C/g%3E%3Ccircle cx='34' cy='6' r='3' fill='%23b7fa65'/%3E%3C/svg%3E");
+  --nf-atmosphere:
+    repeating-radial-gradient(ellipse 63vw 35vh at 90% -8%,transparent 75%,#a7ff7d13 75.2%,transparent 75.6%,transparent 89%),
+    radial-gradient(ellipse 62vw 49vh at 94% -2%,#196d4169,transparent);
+}
+.app[data-nf-theme="flare"] {
+  --round: 5px;
+  --nf-stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 42'%3E%3Cpath fill='%23ff434f' d='M3 23L19 15 28 0 26 15 43 7 29 23 34 36 20 29 6 42 13 26Z'/%3E%3Cpath stroke='%23ffd4c4' stroke-width='1.6' d='M1 38L41 4'/%3E%3C/svg%3E");
+  --nf-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='837' height='470'%3E%3Cg fill='%23ff2a43' opacity='.21'%3E%3Cpath d='M675 57Q672 90 694 96 666 95 657 133 661 100 641 97 669 95 675 57M698 47q-1 16 9 17-12 1-16 17 3-16-7-17 12-1 14-17M142 327l17 10 21-31-10 31 31-4-33 14 1 24-13-20-34 11 31-23Z'/%3E%3Cpath fill='none' stroke='%23ff4747' stroke-width='2.2' d='M203 306q-1 22-40 40t-44 6m8-7q-13-8 12-20m261-178l67-70m-52 66 25-21m112 269 54-45m-35 37 35-30'/%3E%3C/g%3E%3C/svg%3E");
+  --nf-atmosphere: linear-gradient(129deg,transparent 37%,#8219281f 37.1%,transparent 49%,#b106231a 49.2%,transparent 63%),
+    radial-gradient(ellipse 55vw 43vh at 100% 0%,#aa0a2f63,transparent);
+}
+.app[data-nf-theme="tide"] {
+  --round: 15px;
+  --nf-stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 42'%3E%3Cpath fill='none' stroke='%2367e0ef' stroke-width='3' stroke-linecap='round' d='M4 15q5 6 12 0t12 0 12 0M4 24q5 6 12 0t12 0 12 0M4 33q5 6 12 0t12 0 12 0'/%3E%3Ccircle fill='%2367e0ef' cx='24' cy='5' r='3'/%3E%3C/svg%3E");
+  --nf-atmosphere: radial-gradient(ellipse 78vw 61vh at 72% -12%,#108ba954,transparent),
+    repeating-radial-gradient(ellipse 66vw 55vh at -13% 130%,transparent 36%,#77eafb0f 36.4%,transparent 36.9%,transparent 44%);
+}
+.app[data-nf-theme="lilac"] {
+  --round: 20px;
+  --nf-stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 42'%3E%3Cpath fill='%23f4b4ed' d='M22 16C4-2 38-6 28 15 49 3 48 32 28 24 43 43 9 48 18 26-3 39-5 5 22 16Z'/%3E%3Ccircle fill='%23744b87' cx='23' cy='20' r='5'/%3E%3C/svg%3E");
+  --nf-atmosphere: radial-gradient(ellipse 62vw 52vh at 19% 0%,#ac59ce3d,transparent),
+    radial-gradient(ellipse 42vw 54vh at 94% 85%,#b5428b2b,transparent);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .viewport {
+  background: var(--nf-print,none),var(--nf-atmosphere),var(--base);
+  scrollbar-color: var(--nf-line) transparent;
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.rowhead h2,.collection-title h1,.settings h1)::after {
+  content: ""; display: inline-block; margin-left: .45em; width: .98em; height: .98em;
+  vertical-align: -.09em; background: var(--nf-stamp) center/contain no-repeat;
+}
+.app[data-nf-theme="midnight"] .shelf:nth-child(even) .rowhead h2::after { transform: rotate(-26deg) scale(.88); }
+.app[data-nf-theme="flare"] .shelf:nth-child(odd) .rowhead h2::after { transform: rotate(25deg) scale(.86); }
+.app[data-nf-theme="flare"] :is(.rowhead h2,.collection-title h1) { font-style: italic; }
+.app[data-nf-theme="orbit"] :is(.btn,.avatar,.type-tabs,.type-tabs button,.directory a),
+.app[data-nf-theme="lilac"] :is(.btn,.type-tabs,.type-tabs button) { border-radius: 99px; }
+.app[data-nf-theme="flare"] :is(.btn,.find,.type-tabs,.type-tabs button) { border-radius: 5px; }
+.app[data-nf-theme="paper"] :is(.tile,.lead .white,.dialog) { box-shadow: 0 0 0 1px #181c35,3px 4px 0 #181c35; }
+.app[data-nf-theme="paper"] .shelf:nth-child(odd) .rowhead h2::after { transform: rotate(-9deg); }
+@media (prefers-reduced-motion:no-preference) {
+  .app[data-nf-theme="midnight"] .shelf:hover .rowhead h2::after {
+    animation: nf-glint .65s ease-out;
+  }
+}
+@keyframes nf-glint {
+  45% { rotate: 20deg; scale: 1.14; filter: drop-shadow(0 0 6px #bdbfff9e); }
+}
+
+/* Establish contrast on artwork, including wide posters with a bright left edge. */
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .top {
+  background: linear-gradient(180deg,var(--nf-mist),color-mix(in srgb,var(--base) 74%,transparent) 58%,transparent);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .top.solid {
+  background: var(--nf-mist); box-shadow: 0 1px var(--nf-line);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .hero .shade {
+  background:
+    linear-gradient(0deg,var(--base),transparent 38%),
+    linear-gradient(92deg,var(--base),color-mix(in srgb,var(--base) 83%,transparent) 24%,transparent 75%);
+}
+.app[data-nf-theme="paper"] .viewport .hero .shade {
+  background:
+    linear-gradient(0deg,var(--base),transparent 31%),
+    linear-gradient(90deg,var(--base) 4%,#fbfbf8ed 34%,#fbfbf88a 56%,transparent 78%);
+}
+.app[data-nf-theme="paper"] .top:not(.solid) { background: linear-gradient(180deg,#fbfbf8,#fbfbf8e6 70%,#fbfbf888); }
+.app[data-nf-theme="paper"] .lead :is(h1,p) { color: var(--nf-fg); text-shadow: none; }
+.app[data-nf-theme="paper"] .lead :is(.glass,.round) { color: var(--nf-fg); background: #ffffffe6; box-shadow: inset 0 0 0 1px #161c3c44; }
+.app[data-nf-theme="paper"] .lead .meta { color: #31344a; }
+.app[data-nf-theme="paper"] .slider { background: #10142dd1; padding: 5px; border-radius: 99px; }
+.app[data-nf-theme="paper"] :is(.slider,.tile) { color: white; }
+.app[data-nf-theme="paper"] .error { color: #ba153a; }
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.white,.restore,.start .ico,.tile .round[aria-pressed=true],.tile .round:hover,.type-tabs button[aria-pressed=true]) {
+  background: var(--nf-accent); color: var(--nf-ink);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.white,.restore):hover { filter: brightness(1.08); }
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .pip[aria-pressed=true]::before { background: var(--nf-accent); }
+.app[data-nf-theme="paper"] .slider .pip[aria-pressed=true]::before { background: white; }
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :focus-visible { outline-color: var(--nf-accent); }
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .setting input:checked::after { background: var(--nf-ink); }
+@media (hover:hover) {
+  .app[data-nf-theme]:not([data-nf-theme="classic"]) .card:hover .tile {
+    box-shadow: 0 0 0 2px var(--nf-accent),0 8px 22px #0004;
+  }
+}
+
+/* Forms, profiles and the title sheet use opaque surfaces over the pattern. */
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .find input::placeholder,
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.top nav>*,kbd,.caption .round,.links a,.copy .meta,.episode-list b,.sort-by .ico:first-child) {
+  color: var(--nf-muted);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.top nav [aria-current],.top nav>*:hover,.people button[aria-pressed=true],.people button:hover,
+  .search-note a,.search-note button,.type-tabs button:not([aria-pressed=true]),.empty h2,.dialog p,.settings p,.copy .round,.dialog .close) {
+  color: var(--nf-fg);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.dialog,.people-page,.subcategories nav,.sort-by option,.toast) {
+  color: var(--nf-fg); background: var(--nf-surface); scrollbar-color: var(--nf-line) transparent;
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.people button[aria-pressed=true],.people button:hover,.user:hover) .avatar {
+  box-shadow: 0 0 0 3px var(--nf-accent);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .scene::after {
+  background: linear-gradient(0deg,var(--nf-surface) 4%,color-mix(in srgb,var(--nf-surface) 87%, transparent) 22%,transparent 85%);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.setting,.links,.episode-list a,kbd,.find) { border-color: var(--nf-line); }
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.type-tabs,.find,.directory a,.pages a,.dialog .close,.copy .round,.copy .glass,.collection .glass,
+  .sort-by select,.subcategories summary,.people-page input,.people-page select) {
+  background: var(--nf-surface); box-shadow: inset 0 0 0 1px var(--nf-line);
+}
+.app[data-nf-theme]:not([data-nf-theme="classic"]) .find:focus-within { border-color: var(--nf-accent); }
+.app[data-nf-theme]:not([data-nf-theme="classic"]) :is(.pages a:hover,footer button:hover,.rowhead button:hover,.caption .round:hover,
+  .top .round:hover,.menu>button:hover,.links a:hover,.episode-list a:hover,.copy .round:hover,.dialog .close:hover,
+  .collection .glass:hover,.copy .glass:hover,.type-tabs button:not([aria-pressed=true]):hover,
+  .directory a:hover,.subcategories nav a:hover,.subcategories nav [aria-current],.subcategories summary:hover,.sort-by select:hover) {
+  background: var(--nf-hover); color: var(--nf-fg);
+}
+@media(max-width:699px) {
+  .app[data-nf-theme]:not([data-nf-theme="classic"]) .hero .shade {
+    background: linear-gradient(0deg,var(--base) 5%,var(--nf-mist) 30%,transparent 92%);
+  }
+  .app[data-nf-theme]:not([data-nf-theme="classic"]) .rowhead h2::after { display: none; }
+  .app[data-nf-theme="paper"] .slider { bottom: 34px; }
+}

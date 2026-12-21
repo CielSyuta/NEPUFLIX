@@ -1,0 +1,41 @@
+.brand img { width:clamp(126px,10.8vw,196px); height:auto; display:block; }
+.nf-personal,.nf-dialog,.nf-discover { color:var(--nf-fg); }
+.nf-dialog { width:min(94vw,780px); }
+.nf-dialog h1 { margin:8px 24px 24px 0; font-size:clamp(30px,3.2vw,44px); }
+.nf-dialog h2 { margin:30px 0 12px; }
+.nf-dialog p { color:var(--nf-muted); margin:18px 0; font-size:15px; }
+.nf-dialog>small { color:var(--nf-accent); font-size:14px; font-weight:700; }
+.nf-dialog fieldset { border:0; margin:0; padding:0; }
+.nf-dialog legend { margin:0 0 12px; padding:0; font-size:17px; }
+.nf-genres,.nf-toolbar,.nf-discover { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.nf-toolbar { margin:16px 0 24px; }
+.nf-genres label { position:relative; cursor:pointer; }
+.nf-genres input { opacity:0; width:1px; height:1px; position:absolute; }
+.nf-genres span,.nf-toolbar button,.nf-discover a { border:1px solid var(--nf-line); border-radius:50px; display:inline-flex; padding:8px 14px; font-size:14px; font-weight:600; background:var(--nf-surface); }
+.nf-genres input:checked+span,.nf-toolbar button:hover,.nf-genres label:hover span,.nf-discover a:hover { border-color:var(--nf-accent); color:var(--nf-accent); background:color-mix(in srgb,var(--nf-accent) 12%,var(--nf-surface)); }
+.nf-genres input:checked+span::before { content:'✓'; margin-right:6px; }
+.nf-genres input:focus-visible+span { outline:2px solid var(--nf-accent); }
+.nf-selects { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(154px,1fr)); margin:25px 0 18px; }
+#taste-form>label,.nf-selects label { font-weight:600; font-size:15px; display:grid; gap:8px; }
+#taste-form input[name=keywords],#taste-form select { width:100%; min-width:0; border:1px solid var(--nf-line); border-radius:10px; padding:11px; color:var(--nf-fg); background:var(--nf-surface); font-size:15px; }
+.nf-entry { border-bottom:1px solid var(--nf-line); display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:13px 0; }
+.nf-entry span,.nf-entry:hover b { color:var(--nf-accent); }
+.nf-themes { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; margin:22px 0; }
+.nf-themes button { overflow:hidden; background:var(--chip); color:var(--ink); position:relative; display:grid; justify-items:start; justify-content:start; gap:2px; padding:28px 16px 15px; border:1px solid color-mix(in srgb,var(--ink) 40%,transparent); border-radius:16px; }
+.nf-themes button::after { content:'✦'; position:absolute; font-size:72px; right:-2px; top:-28px; transform:rotate(18deg); opacity:.45; }
+.nf-themes button:is(:hover,[aria-pressed=true]) { outline:2px solid var(--nf-accent); outline-offset:2px; }
+.nf-themes button[aria-pressed=true]::before { content:'✓'; position:absolute; top:6px; left:15px; font-size:14px; }
+.nf-themes b { font-size:20px; }
+.nf-themes small { font-size:13px; }
+.nf-discover { margin:0 var(--edge) 30px; }
+.nf-discover span { font-weight:700; margin-right:12px; }
+.nf-why { color:var(--nf-accent); font-weight:600; margin-bottom:10px; }
+@media(max-width:1320px) and (min-width:921px) {
+  .top { gap:12px; }
+  .top nav { gap:14px; font-size:15px; }
+  .top .find { width:clamp(130px,15vw,205px); }
+  .top .brand { margin-right:0; }
+}
+@media(max-width:1120px) { .top>nav { display:none; } .top>.mini { display:inline-flex; } }
+@media(max-width:699px) { .top .brand img { width:110px; } .top>.mini { display:none; } .nf-discover { margin-bottom:24px; } }
+@media(max-width:380px) { .top .brand img { width:86px; } }

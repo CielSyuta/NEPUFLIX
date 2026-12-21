@@ -1,0 +1,10 @@
+Vosk English recognition for NEPUFLIX
+vosk-browser 0.0.8, Ciaran O'Reilly, Apache License 2.0.
+https://www.npmjs.com/package/vosk-browser/v/0.0.8
+Vosk API and model vosk-model-small-en-us-0.15, Alpha Cephei Inc.
+https://alphacephei.com/vosk/models
+Engine and model provided under the Apache License 2.0, see LICENSE.txt.
+Model copyright 2020 Alpha Cephei Inc. See en/README.
+This package separates the original WebAssembly module from the JS loader,
+replaces generated dynamic calls with static closures for Manifest V3 and
+loads bundled model files directly into memory. The model is unchanged.

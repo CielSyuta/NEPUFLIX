@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "NEPUFLIX",
+  "version": "6.0.0",
+  "icons":{"16":"star16.png","48":"star48.png","128":"star128.png"},
+  "action":{"default_title":"Open NEPUFLIX"},
+  "description": "A personal Nepu player with local recommendations, themes, animated pets, Friday recaps and offline English auto captions.",
+  "permissions": ["storage"],
+  "background": {"service_worker": "background.js"},
+  "host_permissions": ["https://nepu.io/*","https://nepu.to/*"],
+  "content_security_policy": {"extension_pages":"script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://nepu.io https://nepu.to"},
+  "content_scripts": [{
+    "matches": ["https://nepu.io/*", "https://*.nepu.io/*", "https://nepu.to/*", "https://*.nepu.to/*"],
+    "js": ["identity.js", "taste.js", "local-defaults.js", "viewer.js", "lounge.js", "icons.js", "catalog.js", "recommend.js", "suggestions.js", "captions.js", "voice.js", "site.js", "desk.js", "pets.js", "personalize.js", "studio.js", "app.js"],
+    "css": ["site.css","watch-themes.css"],
+    "run_at": "document_idle",
+    "all_frames": false
+  },{
+    "matches": ["https://nepu.io/*", "https://*.nepu.io/*", "https://nepu.to/*", "https://*.nepu.to/*"],
+    "js": ["recovery.js"], "css": ["native.css"], "run_at": "document_start"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["app.css", "themes.css", "personalize.css", "nepuflix.png", "player.css", "suggestions.css","watch-themes.css","build.json"],
+    "matches": ["https://nepu.io/*", "https://*.nepu.io/*", "https://nepu.to/*", "https://*.nepu.to/*"]
+  }]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "nepuflix",
+  "version": "6.0.0",
+  "private": true,
+  "scripts": { "test": "node --test --test-concurrency=3 \"tests/*.cjs\"" },
+  "devDependencies": { "jsdom": "31.0.1" }
+}

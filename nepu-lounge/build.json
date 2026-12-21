@@ -1,0 +1,8 @@
+{
+  "accent": "#ff385c",
+  "startupMusic": true,
+  "statusUrl": "https://rar.to/",
+  "homeUrl": "https://nepu.io/",
+  "trailerIds": {},
+  "nativeSections": ["categories","collections","discovery","playlists","ebooks","calendar","history","profile","user","serie","series","login","register","settings","account"]
+}
