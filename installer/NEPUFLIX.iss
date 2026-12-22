@@ -1,7 +1,7 @@
 [Setup]
 AppId=NEPUFLIX.Desktop
 AppName=NEPUFLIX
-AppVersion=7.0.0
+AppVersion=7.1.0
 AppPublisher=NEPUFLIX
 DefaultDirName={localappdata}\Programs\NEPUFLIX
 DefaultGroupName=NEPUFLIX
@@ -22,7 +22,7 @@ SolidCompression=yes
 CreateUninstallRegKey=no
 OutputBaseFilename=NEPUFLIX-Setup-Test
 #else
-OutputBaseFilename=NEPUFLIX-Setup-7.0.0
+OutputBaseFilename=NEPUFLIX-Setup-7.1.0
 #endif
 
 [Files]

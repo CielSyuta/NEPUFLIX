@@ -76,7 +76,7 @@ window.__nlSuggestions = function({save,openDetails,advance}){
   }
   function refresh(watching,catalog){
     const bar=document.querySelector('#nl-watch-tools');
-    if(!watching||!bar){if(owner)close();return}
+    if(!watching||!bar||document.documentElement.classList.contains('nf-trailer')){if(owner)close();return}
     const frame=bar.nextElementSibling;
     const column=bar.closest('.nl-watch-content')||bar.closest('main,.app-content')||bar.parentElement;
     if(!column||!frame)return;

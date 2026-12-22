@@ -19,6 +19,22 @@ html.nl-enabled.nf-show .nf-episode-row:hover{border-color:#c3bfff66!important}
 html.nl-enabled.nf-show :is(h1,h2){font-size:clamp(28px,3vw,48px);letter-spacing:-.035em}
 html.nl-enabled.nf-show .app-content img{border-radius:14px}
 html.nl-enabled.nf-show .app-content .btn{background:#c6beff!important;color:#161423!important;border-radius:14px!important;font-weight:700}
+html.nl-enabled.nf-trailer:not(.nl-cinema) .nf-trailer-column{
+  display:block!important;float:none!important;width:100%!important;max-width:none!important;
+  margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box!important;left:auto!important;transform:none!important
+}
+html.nl-enabled.nf-trailer:not(.nl-cinema) :is(.nf-trailer-stage,#nl-watch-tools){
+  display:block;width:min(92vw,calc((100dvh - 198px) * 1.7778),1500px)!important;
+  max-width:100%!important;margin-inline:auto!important;float:none!important
+}
+html.nl-enabled.nf-trailer:not(.nl-cinema) #nl-watch-tools{display:flex!important}
+html.nl-enabled.nf-trailer:not(.nl-cinema) .nf-trailer-stage{
+  position:relative!important;aspect-ratio:16/9!important;height:auto!important;
+  border-radius:18px!important;overflow:hidden!important;box-shadow:0 20px 80px #070212a6,0 0 0 1px #bc91ff40;
+  padding:0!important
+}
+html.nl-enabled.nf-trailer .nf-trailer-stage iframe{inset:0!important;width:100%!important;height:100%!important;position:absolute!important}
+html.nl-enabled.nf-trailer #nl-watch-tools :is([data-watch=notes],[data-watch=trailer],[data-watch=cc]){display:none!important}
 #nf-recovery {position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 0%,#392438,#100d16 80%);font:17px/1.5 "Segoe UI",sans-serif;z-index:2147483630;text-align:center;padding:25px;box-sizing:border-box;color:white;}
 #nf-recovery h1{font-size:clamp(28px,4vw,56px);margin:0;max-width:850px;} #nf-recovery p{margin:0 0 8px;color:#d9cddd;}
 #nf-recovery a,.nf-return-pick a{color:#f6ccc8;text-decoration:underline;}

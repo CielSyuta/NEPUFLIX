@@ -284,7 +284,7 @@
     function settings(){
       return `<section class="collection settings"><h1>Settings</h1>
         <input type="search" id="nf-filter" placeholder="Search settings" aria-label="Search settings">
-        <div class="buttons"><button class="btn glass" data-action="desktop">Domains, extensions &amp; Windows sound</button>
+        <div class="buttons"><button class="btn glass" data-action="desktop">Ad blocking, domains, extensions &amp; Windows sound</button>
         <button class="btn glass" data-action="controls">Original player controls</button>
         <a class="btn glass" href="https://github.com/CielSyuta/NEPUFLIX" target="_blank" rel="noopener">GitHub</a></div>
         ${personalTools.controls()}

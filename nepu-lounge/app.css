@@ -342,5 +342,8 @@ select { background-color:#212126; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; }
 }
+.nf-studio[open]{position:fixed;inset:0;margin:auto;height:fit-content}
+.nf-studio[aria-label="Trailer"]{width:min(94vw,1120px,calc(135vh - 170px));min-width:min(92vw,430px);background:linear-gradient(145deg,#201832,#100e1b)}
+.nf-studio[aria-label="Trailer"] iframe{display:block;border-radius:12px;background:#09080d}
 .nf-studio{box-sizing:border-box;width:min(620px,92vw);max-height:85vh;overflow:auto;padding:24px;border:1px solid var(--nf-build-accent,#fc5076);border-radius:18px;background:#1b1723;color:#f8f5ff;font:16px/1.5 "Segoe UI",sans-serif;box-shadow:0 16px 90px #0009;pointer-events:auto}
 .nf-studio::backdrop{background:#09070dcc}.nf-studio header{display:flex;align-items:center;justify-content:space-between;gap:12px}.nf-studio h2{margin:0}.nf-studio a,.nf-studio label,.nf-studio input[type=url],.nf-studio select,.nf-studio textarea{display:block;margin:14px 0}.nf-studio a{color:#ffc2cc}.nf-studio iframe{width:100%;aspect-ratio:16/9;border:0}.nf-studio pre{white-space:pre-wrap;max-height:38vh;overflow:auto}.nf-studio input[type=url],.nf-studio textarea{width:95%;padding:10px;color:#fff;background:#2e2538;border:1px solid #786880;border-radius:8px}

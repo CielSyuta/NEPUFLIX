@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "NEPUFLIX",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "icons": {
     "16": "star16.png",
     "48": "star48.png",
@@ -145,7 +145,7 @@
         "https://inepu.top/*"
       ],
       "js": [
-        "recovery.js"
+        "shield.js", "recovery.js"
       ],
       "css": [
         "native.css"

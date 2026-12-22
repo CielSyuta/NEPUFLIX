@@ -1,6 +1,6 @@
 // Normalize per-person options for upgrades, profile imports and storage changes.
 window.__nfViewer=(()=>{
-  const themes={midnight:['Midnight','Starlight & ghosts','#16152f','#b5a6ff'],
+  const themes={midnight:['Cybercore','Lavender stars & ghosts','#211834','#c8a6ff'],
     paper:['Paper','Ink monster','#fffaf2','#1e2236'], orbit:['Orbit','Alien cat','#0b261c','#a8ff58'],
     flare:['Flare','Crimson chaos','#350914','#ff4253'],tide:['Tide','Ocean glow','#092538','#6de2ff'],
     lilac:['Lilac','Dreamscape','#2b163f','#efa6ff'],classic:['Classic','Cinema','#131316','#ff324b']};

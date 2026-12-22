@@ -2,7 +2,9 @@
 
 # NEPUFLIX 7 for Windows 11
 
-[Download NEPUFLIX 7.0.0](https://github.com/CielSyuta/NEPUFLIX/releases/download/v7.0.0/NEPUFLIX-Setup-7.0.0.exe) · [Release page](https://github.com/CielSyuta/NEPUFLIX/releases/tag/v7.0.0) · [Windows guide](docs/WINDOWS.md)
+[Download NEPUFLIX 7.1.0](https://github.com/CielSyuta/NEPUFLIX/releases/download/v7.1.0/NEPUFLIX-Setup-7.1.0.exe) · [Release page](https://github.com/CielSyuta/NEPUFLIX/releases/tag/v7.1.0) · [Windows guide](docs/WINDOWS.md)
+
+Version 7.1 blocks new windows, ad and tracker domains, and notification prompts. Press **Ctrl + comma** for blocked counts and optional third-party script blocking. The default Cybercore theme adds a lavender logo and violet lighting.
 
 ## Start watching
 

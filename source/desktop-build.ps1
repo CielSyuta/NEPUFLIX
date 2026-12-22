@@ -12,6 +12,6 @@ try {
   Copy-Item "$sdk/lib/net462/Microsoft.Web.WebView2.Core.dll","$sdk/lib/net462/Microsoft.Web.WebView2.WinForms.dll","$sdk/runtimes/win-x64/native/WebView2Loader.dll" -Destination .. -Force
   Copy-Item "$sdk/LICENSE.txt" ../WebView2-LICENSE.txt -Force
   $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-  & $compiler /nologo /optimize+ /target:winexe /platform:x64 /codepage:65001 /win32icon:lounge.ico /resource:..\nepu-lounge\nepuflix.png,brand.png /out:..\NEPUFLIX.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Web.Extensions.dll /reference:..\Microsoft.Web.WebView2.Core.dll /reference:..\Microsoft.Web.WebView2.WinForms.dll Desktop.cs Studio.cs
+  & $compiler /nologo /optimize+ /target:winexe /platform:x64 /codepage:65001 /win32icon:lounge.ico /resource:..\nepu-lounge\nepuflix.png,brand.png /out:..\NEPUFLIX.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Web.Extensions.dll /reference:..\Microsoft.Web.WebView2.Core.dll /reference:..\Microsoft.Web.WebView2.WinForms.dll Desktop.cs Studio.cs AdFilter.cs
   if($LASTEXITCODE){throw 'Desktop build failed'}
 } finally {Pop-Location}

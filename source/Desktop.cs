@@ -16,11 +16,12 @@ sealed class Desktop : Form {
     readonly FlowLayoutPanel options = new FlowLayoutPanel {Dock=DockStyle.Bottom,Height=65,Visible=false};
     readonly string folder=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"nepu-lounge");
     readonly string data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"NEPUFLIX","Desktop");
-    readonly Timer animation=new Timer{Interval=20};
+    readonly Timer animation=new Timer{Interval=16};
     readonly Stopwatch clock=Stopwatch.StartNew();
     readonly ComboBox sites=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=195};
     readonly JavaScriptSerializer json=new JavaScriptSerializer();
     CoreWebView2 web;
+    readonly AdFilter shield=new AdFilter();
     bool full,first=true;
     FormWindowState saved;
     Rectangle previous;
@@ -32,7 +33,32 @@ sealed class Desktop : Form {
         BackColor=splash.BackColor; Font=new Font("Segoe UI",11);
         Controls.Add(view);Controls.Add(splash);splash.BringToFront();
         using(var stream=typeof(Desktop).Assembly.GetManifestResourceStream("brand.png"))
-        using(var image=Image.FromStream(stream))brand.Image=new Bitmap(image);
+        using(var image=Image.FromStream(stream)){
+            var tinted=new Bitmap(image.Width,image.Height);
+            using(var graphics=Graphics.FromImage(tinted))
+            using(var colors=new System.Drawing.Imaging.ImageAttributes()){
+                colors.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix(new float[][] {
+                    new[]{.72f,.46f,1f,0,0},new[]{.18f,.39f,0,0,0},new[]{.1f,.12f,0,0,0},
+                    new[]{0f,0,0,1,0},new[]{0f,0,0,0,1}
+                }));
+                graphics.DrawImage(image,new Rectangle(0,0,image.Width,image.Height),0,0,image.Width,image.Height,GraphicsUnit.Pixel,colors);
+            }
+            brand.Image=tinted;
+        }
+        splash.BackColor=BackColor=Color.FromArgb(16,9,29);
+        splash.Paint+=(s,e)=>{
+            if(options.Visible||splash.Width<2)return;
+            var center=new Point(splash.Width/2,splash.Height/2);
+            using(var path=new System.Drawing.Drawing2D.GraphicsPath()){
+                path.AddEllipse(center.X-530,center.Y-260,1060,520);
+                using(var glow=new System.Drawing.Drawing2D.PathGradientBrush(path)){
+                    glow.CenterColor=Color.FromArgb(65,32,107);
+                    glow.SurroundColors=new[]{BackColor};
+                    e.Graphics.FillPath(glow,path);
+                }
+            }
+        };
+        brand.BackColor=Color.Transparent;
         splash.Controls.Add(brand);splash.Controls.Add(status);splash.Controls.Add(options);
         options.Controls.Add(sites);
         ButtonAt("Retry",delegate{Switch(sites.Text);});
@@ -40,8 +66,8 @@ sealed class Desktop : Form {
         ButtonAt("Settings",delegate{Settings();});
         options.Resize+=delegate{options.Padding=new Padding(Math.Max(0,(Width-610)/2),0,0,0);};
         animation.Tick+=delegate{
-            double x=Math.Min(1,clock.Elapsed.TotalMilliseconds/800);
-            int width=(int)(Math.Min(480,Width*.5)*(1-.45*Math.Pow(1-x,3)));
+            double x=Math.Min(1,clock.Elapsed.TotalMilliseconds/850);
+            int width=(int)(Math.Min(480,Width*.5)*(1-.19*Math.Pow(1-x,4)));
             brand.SetBounds((splash.Width-width)/2,(splash.Height-width/3)/2,width,width/3);
             if(x>=1)animation.Stop();
         };
@@ -76,6 +102,13 @@ sealed class Desktop : Form {
             if(web!=null){
                 var result=await web.ExecuteScriptAsync("!!document.querySelector('#nl-app')?.shadowRoot.querySelector('.people-page')");
                 Console.WriteLine("Profile selector "+result);
+                Console.WriteLine(await web.ExecuteScriptAsync("(()=>{const ad=document.createElement('div');ad.className='ad-overlay';document.body.append(ad);const test=document.createElement('img');document.body.append(test);test.src='https://ads.nepu.io/banner.png';return test.src})()"));
+                await web.ExecuteScriptAsync("window.open('https://ads.invalid','_blank')");
+                await Task.Delay(500);
+                Console.WriteLine("Cookie controls "+shield.CookieRestricted);
+                Console.WriteLine("Windows "+shield.Popups+" requests "+shield.Blocked+" overlay "+await web.ExecuteScriptAsync("!!document.querySelector('.ad-overlay')"));
+                var protectedPage=shield.Popups>0&&shield.Blocked>0&&!shield.Blocks("https://notpopads.net/")&&await web.ExecuteScriptAsync("!document.querySelector('.ad-overlay')")=="true";
+                Console.WriteLine("Popup, ad request and overlay blocked "+protectedPage);
                 
                 
                 web.Navigate("https://nepu.io/show/example/season/1/episode/1");
@@ -89,13 +122,18 @@ sealed class Desktop : Form {
                 Console.WriteLine("Restored stage "+stage);
                 var stable=full&&Bounds==size&&FormBorderStyle==FormBorderStyle.None&&stage=="true";
                 Console.WriteLine("Fullscreen persisted "+stable);
-                Environment.ExitCode=(result=="true"&&stable)?0:2;
+                SetFull(false);
+                web.Navigate("https://nepu.io/movie/trailer-test");
+                await Task.Delay(1100);
+                var centered=await web.ExecuteScriptAsync("(()=>{const r=document.querySelector('.nf-trailer-stage')?.getBoundingClientRect();return !!r&&r.width>300&&Math.abs(r.x+r.width/2-innerWidth/2)<2&&!document.querySelector('.nl-suggest-layout')})()");
+                Console.WriteLine("Centered trailer "+centered);
+                Environment.ExitCode=(result=="true"&&stable&&protectedPage&&centered=="true")?0:2;
             }else Environment.ExitCode=3;
             Close();
 #endif
         };
 #else
-        Shown+=async delegate{animation.Start();Studio.Chime();await Start();};
+        Shown+=async delegate{clock.Restart();animation.Start();Studio.Chime();await Start();};
 #endif
     }
     void ButtonAt(string label,Action run){
@@ -114,7 +152,7 @@ sealed class Desktop : Form {
             host=File.Exists(Pref)?File.ReadAllText(Pref):new Uri(Studio.Home).Host;
             if(!sites.Items.Contains(host))host="nepu.io";
             sites.SelectedItem=host;
-            var config=new CoreWebView2EnvironmentOptions {AreBrowserExtensionsEnabled=true};
+            var config=new CoreWebView2EnvironmentOptions {AreBrowserExtensionsEnabled=true,EnableTrackingPrevention=true};
             var env=await CoreWebView2Environment.CreateAsync(null,data,config);
             await view.EnsureCoreWebView2Async(env);
             web=view.CoreWebView2;
@@ -126,19 +164,28 @@ sealed class Desktop : Form {
             var ext=await web.Profile.AddBrowserExtensionAsync(folder);
             await ext.EnableAsync(true);
             web.NavigationStarting+=(s,e)=>{
-                if(!Allowed(e.Uri)){e.Cancel=true;if(e.IsRedirected)Offline("Nepu redirected to an unknown domain. Check network status.");return;}
+                if(!Allowed(e.Uri)){
+                    e.Cancel=true;
+                    if(e.IsRedirected&&splash.Visible)Offline("The domain may have changed. Check network status.");
+                    return;
+                }
                 if(!Playback(e.Uri))SetFull(false);
                 view.ZoomFactor=1;
             };
-            web.NewWindowRequested+=(s,e)=>{
-                e.Handled=true;
-                if(!e.IsUserInitiated)return;
-                if(Allowed(e.Uri))web.Navigate(e.Uri);
-                else if(e.Uri.StartsWith("https://",StringComparison.OrdinalIgnoreCase))External(e.Uri);
-            };
+            shield.LoadCustom(data);
+            shield.Attach(web,env,folder,sites.Items);
+            await shield.CookieProtection(web);
             web.WebMessageReceived+=(s,e)=>{
                 if(!Allowed(e.Source))return;
                 string msg=e.WebMessageAsJson;
+                if(msg.StartsWith("\"link:")&&msg.Length<1500){
+                    Uri link;
+                    if(Uri.TryCreate(json.Deserialize<string>(msg).Substring(5),UriKind.Absolute,out link)
+                        &&link.Scheme=="https"&&link.IsDefaultPort&&link.UserInfo==""
+                        &&(link.AbsoluteUri=="https://github.com/CielSyuta/NEPUFLIX"||link.AbsoluteUri=="https://rar.to/"
+                        ||(link.IdnHost=="www.youtube.com"&&(link.AbsolutePath=="/watch"||link.AbsolutePath=="/results"))))
+                        External(link.AbsoluteUri);
+                }
                 if(msg=="\"full\""&&Playback(e.Source))SetFull(true);
                 if(msg=="\"exit\"")SetFull(false);
                 if(msg=="\"settings\"")BeginInvoke(new Action(Settings));
@@ -158,6 +205,9 @@ sealed class Desktop : Form {
             await web.AddScriptToExecuteOnDocumentCreatedAsync(@"if(top===window){
               const mark=()=>{if(!document.documentElement)return;
                 document.documentElement.dataset.nfDesktop='1';
+                window.addEventListener('nf-external',e=>{
+                  if(navigator.userActivation.isActive&&typeof e.detail==='string')chrome.webview.postMessage('link:'+e.detail);
+                });
                 window.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key===','){e.preventDefault();chrome.webview.postMessage('settings')}});
                 window.addEventListener('nf-window',e=>{if(['full','exit','settings'].includes(e.detail))chrome.webview.postMessage(e.detail)});
               };if(document.documentElement)mark();else document.addEventListener('DOMContentLoaded',mark,{once:true});
@@ -166,7 +216,9 @@ sealed class Desktop : Form {
 #if !LIVE
             web.AddWebResourceRequestedFilter("https://nepu.io/*",CoreWebView2WebResourceContext.All);
             web.WebResourceRequested+=(s,e)=>{
-                var bytes=System.Text.Encoding.UTF8.GetBytes(e.Request.Uri.Contains("/show/")?
+                var bytes=System.Text.Encoding.UTF8.GetBytes(e.Request.Uri.Contains("trailer-test")?
+                    "<!doctype html><title>Trailer</title><main style='width:640px;margin-left:300px'><div id='oframeplayer'><iframe sandbox src='https://www.youtube.com/embed/example' srcdoc='fixture'></iframe></div></main>":
+                    e.Request.Uri.Contains("/show/")?
                     "<!doctype html><title>Example</title><main><h1>Example</h1><div id='oframeplayer'><video></video></div><a href='/show/example/season/1/episode/2'>Next episode</a></main>":
                     "<!doctype html><html><head><title>Test</title></head><body><main><article><a href='/movie/test'><img alt='Test title' src='/poster'></a></article></main></body></html>");
                 e.Response=env.CreateWebResourceResponse(new MemoryStream(bytes),200,"OK","Content-Type: text/html");
@@ -222,6 +274,12 @@ sealed class Desktop : Form {
             entry.Click+=delegate{Switch(mirror);};domains.DropDownItems.Add(entry);
         }
         menu.Items.Add(domains);
+        menu.Items.Add("Protection   /   "+(shield.CookieRestricted?"third-party cookies restricted":"runtime cookie defaults")).Enabled=false;
+        var scripts=new ToolStripMenuItem("Block third-party scripts"){Checked=shield.Scripts};
+        scripts.Click+=delegate{shield.Scripts=!shield.Scripts;web.Reload();};
+        menu.Items.Add(scripts);
+        menu.Items.Add("Custom ad filters…",null,delegate{if(shield.EditCustom(this))web.Reload();});
+        menu.Items.Add("Blocked this session   /   "+shield.Popups+" popups, "+shield.Blocked+" requests").Enabled=false;
         menu.Items.Add("Network status",null,delegate{External(Studio.Status);});
         menu.Items.Add("Sound input and output",null,delegate{External("ms-settings:sound");});
         menu.Items.Add("Volume mixer",null,delegate{External("ms-settings:apps-volume");});

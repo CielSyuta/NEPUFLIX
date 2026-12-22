@@ -8,8 +8,8 @@ html.nl-enabled[data-nf-theme] {
   --nl-wash: color-mix(in srgb, var(--nl-red) 10%, transparent);
 }
 html.nl-enabled[data-nf-theme="midnight"] {
-  --nl-base: #090a14; --nl-surface: #191b2e; --nl-text: #f9f9ff;
-  --nl-soft: #b9bcd6; --nl-edge: #373b55; --nl-red: #b4b1ff;
+  --nl-base: #0e091a; --nl-surface: #211834; --nl-text: #faf6ff;
+  --nl-soft: #cbc1e6; --nl-edge: #4c396b; --nl-red: #c8a6ff;
 }
 html.nl-enabled[data-nf-theme="paper"] {
   --nl-base: #fbfbf8; --nl-surface: #fff; --nl-text: #171923;
@@ -41,7 +41,7 @@ html.nl-enabled[data-nf-theme="midnight"].nl-watching:not(.nl-cinema) body {
   background-image:
     radial-gradient(circle at 17px 22px,#c9ceff52 0.8px,transparent 1.3px),
     radial-gradient(circle at 35px 64px,#f9edbc30 1px,transparent 1.6px),
-    radial-gradient(ellipse 70vw 45vh at 84% 0%,#5552ad2b,transparent) !important;
+    radial-gradient(ellipse 70vw 45vh at 84% 0%,#8934ec42,transparent) !important;
   background-size: 137px 161px, 211px 197px, auto !important;
   background-repeat: repeat, repeat, no-repeat !important;
 }

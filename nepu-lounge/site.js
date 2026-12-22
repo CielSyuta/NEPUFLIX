@@ -191,6 +191,13 @@ window.__nlWatch = function (app) {
     const wrap=frame.parentElement;
     if(wrap && wrap!==document.body && (wrap.matches('.ratio,.embed-responsive,.video-container') || getComputedStyle(frame).position==='absolute'))anchor=wrap;
     anchor.before(bar);
+    const embed=frame.matches('iframe')?frame:frame.querySelector('iframe');
+    if(embed && /^https:\/\/(?:www\.|m\.)?youtube(?:-nocookie)?\.com\//i.test(embed.src)){
+      root.classList.add('nf-trailer');
+      anchor.classList.add('nf-trailer-stage');
+      for(let node=anchor.parentElement;node&&node!==document.body;node=node.parentElement)
+        node.classList.add('nf-trailer-column');
+    }
     bar.addEventListener('click',ev=>{
       const action=ev.target.closest('[data-watch]')?.dataset.watch;
       if(action==='share'||action==='trailer'||action==='notes')window.dispatchEvent(new CustomEvent('nf-watch-action',{detail:action}));
@@ -476,6 +483,8 @@ window.__nlWatch = function (app) {
     controller?.abort();resize?.disconnect();clearTimeout(pendingClick);cancelNext();closeMenu();restoreNative();clearTimeout(idle);
     voice?.stop();captions?.detach();
     if(cinema())layout(false);
+    root.classList.remove('nf-trailer');
+    document.querySelectorAll('.nf-trailer-column,.nf-trailer-stage').forEach(n=>n.classList.remove('nf-trailer-column','nf-trailer-stage'));
     bar?.remove();bar=video=frame=undefined;controls=undefined;signature='';resumed=false;dismissed=false;
   }
   function mount(newFrame,newVideo){
