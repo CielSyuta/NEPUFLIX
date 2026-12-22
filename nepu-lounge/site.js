@@ -9,6 +9,7 @@ window.__nlWatch = function (app) {
   let visit = '', resumed = false, nativeMode = false, controls, menu = '', menuSignature = '';
   let dismissed = false, countdown, nextAt = 0, signature = '', movie = null;
   let carryCinema = false;
+  let preferOriginal=false;
   const handoff = 'nepu-lounge-next-view';
   const marked = new Set();
   const screen = document.createElement('div');
@@ -149,7 +150,10 @@ window.__nlWatch = function (app) {
     }
     refreshButtons(true);place();wake();
   }
+  const desktop=command=>window.dispatchEvent(new CustomEvent('nf-window',{detail:command}));
+  window.addEventListener('nf-exit',()=>leave());
   async function leave(){
+    if(root.dataset.nfDesktop)desktop('exit');
     carryCinema=false;
     try{sessionStorage.removeItem(handoff)}catch{}
     if(document.fullscreenElement)try{await document.exitFullscreen()}catch{}
@@ -158,6 +162,7 @@ window.__nlWatch = function (app) {
   async function fullscreen(){
     if(document.fullscreenElement)return leave();
     layout(true);
+    if(root.dataset.nfDesktop){desktop('full');return}
     try{await root.requestFullscreen()}
     catch{app.toast('Window view • press Esc to return');}
   }
@@ -181,14 +186,14 @@ window.__nlWatch = function (app) {
       <button data-watch="cc" title="Free captions (C)" aria-label="Free captions">${icon('cc')}</button>
       <button data-watch="theater" title="Theater mode" aria-label="Theater mode">${icon('theater')}</button>
       <button data-watch="options" title="Source and subtitles" aria-label="Source and subtitles" aria-expanded="false">${icon('adjust')}</button>
-      <button data-watch="stock" aria-label="Use original player controls"></button>`;
+      <button data-watch="notes">Notes</button><button hidden data-watch="stock" aria-label="Use original player controls"></button>`;
     let anchor=frame;
     const wrap=frame.parentElement;
     if(wrap && wrap!==document.body && (wrap.matches('.ratio,.embed-responsive,.video-container') || getComputedStyle(frame).position==='absolute'))anchor=wrap;
     anchor.before(bar);
     bar.addEventListener('click',ev=>{
       const action=ev.target.closest('[data-watch]')?.dataset.watch;
-      if(action==='share'||action==='trailer')window.dispatchEvent(new CustomEvent('nf-watch-action',{detail:action}));
+      if(action==='share'||action==='trailer'||action==='notes')window.dispatchEvent(new CustomEvent('nf-watch-action',{detail:action}));
       if(action==='next' && !ev.ctrlKey && !ev.shiftKey && !ev.metaKey){ev.preventDefault();advance();return}
       if(action==='stock')showNative(!nativeMode);
       if(action==='options'){
@@ -230,7 +235,7 @@ window.__nlWatch = function (app) {
     b('[data-watch=save]').textContent=saved?'✓ In watchlist':'＋ Watchlist';
     b('[data-watch=save]').title=`${saved?'Remove from':'Save to'} ${active}’s Watchlist`;
     b('[data-watch=save]').setAttribute('aria-pressed',String(saved));
-    b('[data-watch=stock]').hidden=!video;
+    b('[data-watch=stock]').hidden=true;
     b('[data-watch=options]').hidden=!options;
     b('[data-watch=options]').setAttribute('aria-expanded',String(root.classList.contains('nl-options-open')));
     b('[data-watch=stock]').textContent=nativeMode?'NEPUFLIX controls':'Original controls';
@@ -255,12 +260,20 @@ window.__nlWatch = function (app) {
   function cancelNext(){
     clearInterval(countdown);countdown=null;nextAt=0;up.hidden=true;
   }
+  function watchLabel(item){
+    const row=api.profile().history.find(h=>key(h)===key(item));
+    if(!row?.duration)return '';
+    const percent=Math.floor(100*row.time/row.duration);
+    return percent>=95?' · Watched':percent?' · '+percent+'%':'';
+  }
   function advance(){
     const next=nextLink();
     if(!next){cancelNext();return}
     // Full-document navigation drops browser fullscreen. Preserve window theater
     // only for this tab and the intended episode, without storing a signed URL.
     if(wide() && !nativeMode){
+      if(root.dataset.nfDesktop)root.dataset.nfTransition='1';
+      setTimeout(()=>root.removeAttribute('data-nf-transition'),6500);
       try{sessionStorage.setItem(handoff,JSON.stringify({id:key({url:next.href}),until:Date.now()+45000}))}catch{}
     }
     cancelNext(); if(video)api.record(video,true);next.click();
@@ -315,7 +328,7 @@ window.__nlWatch = function (app) {
     if(id==='episodes'){
       title='Episodes';
       const list=episodes();menuSignature=JSON.stringify(list);
-      content=list.map(i=>`<a href="${e(i.url)}" ${key(i)===key(movie)?'aria-current="true"':''}><b>${e(episodeLabel(i))}</b><span>${e(i.title)}</span>${icon('play')}</a>`).join('') ||
+      content=list.map(i=>`<a href="${e(i.url)}" ${key(i)===key(movie)?'aria-current="true"':''}><b>${e(episodeLabel(i))}</b><span>${e(i.title)} ${watchLabel(i)}</span>${icon('play')}</a>`).join('') ||
         `<p>Open the season list on the title page.</p>${button('season','View seasons')}`;
     }else if(id==='cc'){
       title='Captions';
@@ -336,7 +349,7 @@ window.__nlWatch = function (app) {
       title='Playback';
       content=`<p>Speed</p><div class="rates">${[.5,.75,1,1.25,1.5,1.75,2].map(n=>button('rate-'+n,n+'×',n===video.playbackRate)).join('')}</div>`+
         button('auto','Auto-play next episode',getData().next)+button('theater',cinema()?'Return to page':'Theater mode')+
-        (video.requestPictureInPicture?button('pip','Picture in picture'):'')+button('stock','Original controls');
+        (video.requestPictureInPicture?button('pip','Picture in picture'):'')+button('notes','Timestamp notes');
     }
     panel.innerHTML=`<header>${title}${tool('close','close','Close menu')}</header>${content}`;
     if(update)panel.scrollTop=oldScroll;
@@ -344,6 +357,7 @@ window.__nlWatch = function (app) {
   }
 
   async function action(id){
+    if(id==='notes'){closeMenu();window.dispatchEvent(new CustomEvent('nf-watch-action',{detail:'notes'}));return}
     if(id==='next')return advance();
     if(!video)return;
     switch(id){
@@ -467,11 +481,12 @@ window.__nlWatch = function (app) {
   function mount(newFrame,newVideo){
     teardown(true);frame=newFrame;video=newVideo;
     if(!frame)return;
+    root.removeAttribute('data-nf-transition');
     barMount();refreshButtons(true);
-    if(!video)return;
     if((carryCinema || document.fullscreenElement===root) && !app.original() && !nativeMode){
       carryCinema=false;layout(true);
     }
+    if(!video)return;
     controller=new AbortController();controls=video.controls;
     captions?.attach(video,captionHooks);
     video.textTracks?.addEventListener?.('change',captionHooks.change,{signal:controller.signal});
@@ -496,12 +511,13 @@ window.__nlWatch = function (app) {
     }
     if(visit!==location.href){
       if(frame)teardown(true);
-      visit=location.href;nativeMode=false;
+      visit=location.href;nativeMode=preferOriginal;
       try{
         const pending=JSON.parse(sessionStorage.getItem(handoff));
         if(pending){
           sessionStorage.removeItem(handoff);
           if(pending.until>Date.now() && pending.id===key(current()))carryCinema=true;
+          else if(root.dataset.nfDesktop)desktop('exit');
         }
       }catch{}
       api.record();
@@ -521,7 +537,7 @@ window.__nlWatch = function (app) {
   window.addEventListener('scroll',place,{capture:true,passive:true});
   window.addEventListener('pagehide',()=>{voice?.stop();if(video&&!app.original()&&visit===location.href)api.record(video,true);cancelNext()});
   window.addEventListener('pageshow',place);
-  return {refresh,refreshButtons,leave,closeMenu,advance,
+  return {refresh,refreshButtons,leave,closeMenu,advance,video:()=>video,stock:on=>{preferOriginal=on;if(frame)showNative(on)},
     pause(){cancelNext();closeMenu();if(video && !video.paused)video.pause()},
     profileChanged(){
       if(!video || !video.readyState)return;

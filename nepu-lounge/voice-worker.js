@@ -24,7 +24,7 @@ async function loadEnglish(){
 }
 chrome.runtime.onConnect.addListener(port=>{
   if(port.name!=='nl-english' || port.sender?.id!==chrome.runtime.id ||
-    !/^https:\/\/(?:[\w-]+\.)*nepu\.(?:io|to)\//i.test(port.sender?.url||'')){port.disconnect();return}
+    !(globalThis.nfDomains?.some(h=>port.sender?.url?.startsWith('https://'+h+'/'))) && !/^https:\/\/(?:[\w-]+\.)*nepu\.(?:io|to)\//i.test(port.sender?.url||'')){port.disconnect();return}
   let closed=false,recognizer,vosk,model,buf,epoch=0;
   const reply=message=>{if(!closed)try{port.postMessage(message)}catch{cleanup()}};
   function cleanup(){

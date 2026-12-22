@@ -11,7 +11,7 @@
   const slide = '.hero,.hero-slide,.hero-item,.featured,.featured-item,.banner,.slider-item,.carousel-item';
   const feature = slide + ',.slideshow,.slide-content,.slider-content,.slider-cover,.featured-slider,.app-slider';
   const heading = 'h1,h2,h3,h4,.app-heading,.heading,.section-title,[role="heading"]';
-  const artwork = 'img,[data-background],[data-background-image],[data-bg],[data-backdrop],' +
+  const artwork = 'img,source,[data-poster],[data-image],[data-lazy-bg],[data-background],[data-background-image],[data-bg],[data-backdrop],' +
     '[style*="background" i],.backdrop,.slider-cover,.hero-image';
   const card = '.list-item,.flw-item,.card,.poster-item,.movie-item,.search-item,.swiper-slide,.owl-item,article,li';
   const seenResults = new WeakMap();
@@ -43,13 +43,13 @@
 
   function art(node) {
     const d = node.dataset;
-    const background = d.backdrop || d.backgroundImage || d.background || d.bg;
+    const background = d.poster || d.image || d.lazyBg || d.backdrop || d.backgroundImage || d.background || d.bg;
     const url = css => css?.match(/url\(\s*['"]?([^'")]+)['"]?\s*\)/i)?.[1];
     if (background) return image(url(background) || background);
-    if (node.tagName === 'IMG') {
-      const srcset = d.srcset || node.getAttribute('srcset');
-      return image(d.src || d.lazySrc || d.original || d.lazy) || image(node.currentSrc) ||
-        image(srcset?.split(',').at(-1)?.trim().split(/\s/)[0]) || image(node.getAttribute('src'));
+    if (node.tagName === 'IMG' || node.tagName === 'SOURCE') {
+      const srcset = d.srcset || d.lazySrcset || node.getAttribute('srcset');
+      return image(d.src || d.lazySrc || d.original || d.lazy || d.originalSrc) ||
+        image(srcset?.split(',').at(-1)?.trim().split(/\s/)[0]) || image(node.currentSrc) || image(node.getAttribute('src'));
     }
     const bg = node.style.backgroundImage || node.style.background;
     return image(url(bg) || d.src || (node.ownerDocument===document && node.matches(feature + ',.backdrop,.hero-image') && url(getComputedStyle(node).backgroundImage)));
@@ -84,7 +84,7 @@
     const nodes = [...box.querySelectorAll(artwork)];
     if (box.matches(artwork + ',' + feature)) nodes.unshift(box);
     const img = a.querySelector('img') || box.querySelector('img');
-    const poster = img && art(img);
+    const poster = [...(img?.closest('picture')?.querySelectorAll('source')||[])].map(art).find(Boolean) || (img && art(img));
     const bg = nodes.filter(el => el.tagName !== 'IMG').map(art).find(Boolean);
     const source = poster || bg || nodes.map(art).find(Boolean) || '';
     const label = box.querySelector('.list-title,.movie-title,.title,.name,.title-text,h1,h2,h3,h4,h5,h6,[itemprop="name"]');
@@ -98,6 +98,8 @@
     const pagePath=box.ownerDocument===document?location.pathname:new URL(box.ownerDocument.baseURI,location.href).pathname;
     const anime = /(?:^|\W)(?:anime|dub(?:bed)?|sub(?:bed)?)(?:\W|$)/i.test(group + ' ' + name) || /^\/anime\/|-(?:sub|dub)-/i.test(path) || /^\/anime(?:\/|$)/i.test(pagePath);
     const item = {url, title, image:source, kind: /^\/movie\//i.test(path) ? 'movies' : anime ? 'anime' : 'shows'};
+    const variants=[...new Set([bg,img?.getAttribute('src'),img?.currentSrc,...nodes.map(art)].map(image).filter(value=>value&&value!==source))];
+    if(variants.length)item.alternates=variants.slice(0,3);
     const genres=[box.dataset.genre,box.dataset.genres,...[...box.querySelectorAll('.genre,.genres,[itemprop="genre"],a[href*="/genre/"]')].map(n=>n.textContent)].filter(Boolean);
     if(genres.length)item.genres=[...new Set(genres.flatMap(g=>g.split(/[,|·]/)).map(clean).filter(Boolean))].slice(0,10).map(g=>g.slice(0,40));
     const released=box.dataset.releaseDate||box.querySelector('time[datetime],[itemprop="datePublished"]')?.getAttribute('datetime');

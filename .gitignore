@@ -9,6 +9,11 @@ node_modules/
 .DS_Store
 Thumbs.db
 installer/cover.bmp
+.sdk/
+.sdk.zip
+*.dll
+DesktopCheck.exe
+WebView2-LICENSE.txt
 distribution/*.exe
 *.pem
 *.crx

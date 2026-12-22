@@ -97,7 +97,7 @@
     }
 
     const liked = new Set(), saved = new Set(), hidden = new Set(), affinity = new Map();
-    for (const [list, ids, weight] of [['liked', liked, 3], ['saved', saved, 2], ['hidden', hidden, 0]]) {
+    for (const [list, ids, weight] of [['liked', liked, 3], ['saved', saved, 2], ['history',new Set(),1], ['hidden', hidden, 0]]) {
       for (const i of profile[list] || []) {
         const d = describe(i, items.get(key(i)));
         if (d.ids.some(id => ids.has(id))) continue;
@@ -115,7 +115,7 @@
       const inList = d.ids.some(id => saved.has(id)), favorite = d.ids.some(id => liked.has(id));
       const match=matches.get(candidate.url);
       const score = Math.min(48,match?.points||0)+(d.kind === target.kind ? 100 : 0) + (d.related ? 24 : 0) +
-        Math.min(40, overlap.length * 20) + (sameTrack ? 14 : 0) +
+        Math.min(66, overlap.length * 28) + (sameTrack ? 14 : 0) +
         Math.min(12, personal.reduce((s, [id]) => s + affinity.get(id), 0)) +
         (inList ? 8 : 0) + (favorite ? 6 : 0) + (candidate.image || candidate.backdrop ? 3 : 0) -
         (d.ids.some(id => hidden.has(id)) ? 80 : 0);

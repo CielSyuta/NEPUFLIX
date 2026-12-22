@@ -71,12 +71,12 @@
     const ratio=i=>i?.duration?Math.min(100,Math.max(0,(i.time||0)/i.duration*100)):0;
     const playing=i=>p().history.find(x=>key(x)===key(i));
     const saved=i=>has('saved',i);
-    const artwork=(src,lazy=true)=>imageURL(src)?`<img ${lazy?'loading="lazy"':'fetchpriority="high"'} src="${e(imageURL(src))}" alt="" draggable="false">`:'';
+    const artwork=(src,lazy=true,alternates=[])=>imageURL(src)?`<img decoding="async" data-sources="${e(JSON.stringify(alternates))}" ${lazy?'loading="lazy"':'fetchpriority="high"'} src="${e(imageURL(src))}" alt="" draggable="false">`:'';
     const mark='<svg viewBox="0 0 36 38" aria-hidden="true"><path fill="#ff3a32" d="m21 0 2 13 13 5-15 5-8 15-1-15L0 18l13-5z"/><path fill="#fff" d="m15 13 10 5-10 5z"/></svg>';
     const picture=(name,person)=>`<span class="avatar a${person.avatar||0}">${e([...name][0].toUpperCase())}</span>`;
     const closeBtn=`<button class="round close" data-close aria-label="Close">${icon('close')}</button>`;
     const personalTools=window.__nfPersonalize({api,ui,state,desk,dialog,closeModal,render,paint,toast,rail,closeBtn,refreshSuggestions:suggestions.update});
-    const studio=window.__nfStudio?.({api,ui,state,desk,details,toast});
+    const studio=window.__nfStudio?.({api,ui,state,desk,details,toast,watch});
     const sections={home:'Home',browse:'Browse',saved:'Watchlist',history:'Watch history',liked:'Favorites',settings:'Settings',search:'Search',episodes:'Episodes'};
     const home=()=>location.pathname==='/'||/^\/home\/?$/.test(location.pathname);
     const routeQuery=()=>{
@@ -130,7 +130,7 @@
       return `<article class="card ${portrait?'portrait':''}">
         <div class="tile">
           <a class="art" href="${href}" aria-label="Play ${label} ${ep}">
-            <span class="fallback">${mark}</span>${artwork(image)}
+            <span class="fallback"><strong>${label}</strong></span>${artwork(image,!portrait,i.alternates)}
             ${ep?`<b class="tag">${ep}</b>`:''}
             <span class="start">${icon('play')}</span>
             ${percent?`<span class="progress"><i style="width:${percent}%"></i></span>`:''}
@@ -283,12 +283,16 @@
     }
     function settings(){
       return `<section class="collection settings"><h1>Settings</h1>
+        <input type="search" id="nf-filter" placeholder="Search settings" aria-label="Search settings">
+        <div class="buttons"><button class="btn glass" data-action="desktop">Domains, extensions &amp; Windows sound</button>
+        <button class="btn glass" data-action="controls">Original player controls</button>
+        <a class="btn glass" href="https://github.com/CielSyuta/NEPUFLIX" target="_blank" rel="noopener">GitHub</a></div>
         ${personalTools.controls()}
         <h2>Playback and storage</h2><div class="buttons"><button class="btn glass" data-action="audio">Audio output</button><button class="btn glass" data-action="cache">Clear catalog cache</button><button class="btn glass" data-action="developer">Developer tools</button></div>
-        ${[['autoplay','Autoplay videos','Try to play when an episode opens. Brave may require a click.'],
+        ${[['autoplay','Autoplay videos','Try to play when an episode opens. Some videos need a click to begin.'],
           ['next','Play next episode automatically','A six-second countdown follows the credits when Nepu lists another episode.'],
           ['compact','Compact layout','Fit more artwork on each row.']].map(([id,name,desc])=>`<label class="setting"><span>${name}<small>${desc}</small></span><input type="checkbox" data-setting="${id}" ${data()[id]?'checked':''}></label>`).join('')}
-        <h2>Profiles and library</h2><p>Bookmarks, favorites and progress stay in this browser. A backup includes every profile and its Nepu links. Video files are not included.</p>
+        <h2>Profiles and library</h2><p>Bookmarks, favorites, notes and progress are stored locally. A backup includes every profile and its Nepu links. Video files are not included.</p>
         <div class="buttons"><button class="btn white" data-action="profiles">Manage profiles</button><button class="btn glass" data-action="export">Export backup</button><button class="btn glass" data-action="import">Import backup</button></div>
         <input hidden type="file" accept=".json,application/json" id="backup">
         <h2>Player shortcuts</h2><p>Space to play or pause, J and L to skip ten seconds, M for mute, F for fullscreen, E for episodes, N for the next episode and / to search.</p>
@@ -372,7 +376,7 @@
     function episodeList(list){
       return `<div class="episode-list">${list.map(i=>{
         const prog=ratio(playing(i));
-        return `<a href="${e(i.url)}"><b>${e(episodeLabel(i))}</b><span>${e(i.title)}</span>${icon(prog>=95?'check':'play')}</a>`;
+        return `<a href="${e(i.url)}"><b>${e(episodeLabel(i))}</b><span>${e(i.title)} ${prog>=95?" · Watched":prog?Math.round(prog)+"%":""}</span>${icon(prog>=95?'check':'play')}</a>`;
       }).join('')}</div>`;
     }
     function profiles(){
@@ -480,6 +484,7 @@
       if(!on)refresh(true);
     }
     function action(id){
+      if(id==='desktop'){if(root.dataset.nfDesktop)window.dispatchEvent(new CustomEvent('nf-window',{detail:'settings'}));else toast('Available in the Windows app');return}
       if(studio?.action(id))return;
       switch(id){
         case 'desk-back':
@@ -557,7 +562,19 @@
     });
     main.addEventListener('scroll',styleTop,{passive:true});
     main.addEventListener('scroll',desk.schedule,{capture:true,passive:true});
-    ui.addEventListener('error',ev=>{if(ev.target.matches?.('img'))ev.target.hidden=true},true);
+    ui.addEventListener('error',ev=>{
+      const img=ev.target;
+      if(!img.matches?.('img[data-sources]'))return;
+      const sources=JSON.parse(img.dataset.sources);
+      const next=sources.shift();
+      img.dataset.sources=JSON.stringify(sources);
+      if(next&&imageURL(next)){img.src=imageURL(next);return}
+      if(!img.dataset.retried){
+        img.dataset.retried='1';
+        img.referrerPolicy='no-referrer';
+        setTimeout(()=>{if(img.isConnected)img.src=img.src},450);
+      }else img.hidden=true;
+    },true);
     window.addEventListener('keydown',ev=>{
       if(state.original||ev.ctrlKey||ev.altKey||ev.metaKey||ev.defaultPrevented)return;
       const target=ev.composedPath()[0];
@@ -671,6 +688,16 @@
       if(root.hasAttribute('data-nf-recovery')){state.watch=false;state.full=false}
       if(studio?.config().nativeSections?.includes(path.split('/')[1]))state.full=false;
       window.__nfRecovery?.returnTitle(state);
+      const showPage=/^\/(serie|series|show)\//.test(path)&&!!document.querySelector('.seasons,.episodes')&&!document.querySelector('#oframeplayer,video');
+      root.classList.toggle('nf-show',showPage);
+      if(showPage){
+        for(const a of document.querySelectorAll('.tab-pane a[href],[role=tabpanel] a[href],.episode-list a[href]')){
+          const item=playing({url:a.href});
+          a.classList.add('nf-episode-row');
+          const progress=ratio(item);
+          a.dataset.progress=progress>=95?'Watched':progress?Math.round(progress)+'%':'';
+        }
+      }
       const sig=JSON.stringify([state.route,state.watch,state.full,state.groups,state.features,state.links,state.pagination]);
       if(force||sig!==state.signature){
         state.signature=sig;render(changed);
@@ -719,5 +746,16 @@
     state.original=location.hash==='#nl-original';
     refresh(true);
     personalTools.start();
+    if(root.dataset.nfDesktop && state.full && desk.launched && !sessionStorage.getItem('nf-picked') && !state.watch){
+      sessionStorage.setItem('nf-picked','1');
+      if(!state.modal)dialog('profiles');
+    }
+    ui.addEventListener('input',ev=>{
+      if(ev.target.id!=='nf-filter')return;
+      const query=ev.target.value.trim().toLowerCase();
+      for(const el of ui.querySelectorAll('.settings > :not(h1,input)')){
+        el.hidden=!!query&&!el.textContent.toLowerCase().includes(query);
+      }
+    });
   });
 })();

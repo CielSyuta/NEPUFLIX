@@ -28,7 +28,7 @@
   }
   function safe(value) {
     const u = urlOf(value);
-    return u?.protocol === 'https:' && !u.port && /(^|\.)nepu\.(io|to)$/.test(u.hostname) ? u.href : '';
+    return u?.protocol === 'https:' && !u.port && (window.nfDomains?.includes(u.hostname)||/(^|\.)nepu\.(io|to)$/.test(u.hostname)) ? u.href : '';
   }
   function imageURL(value) {
     const u = urlOf(value);
@@ -82,6 +82,7 @@
         if (!Array.isArray(items)) throw Error('Invalid profile list');
         clean[list] = items.slice(0, LIMIT).map(entry).filter(Boolean);
       }
+      clean.notes=(Array.isArray(p.notes)?p.notes:[]).filter(n=>typeof n?.id==='string'&&typeof n.text==='string'&&Number.isFinite(n.time)&&n.time>=0).slice(0,500).map(n=>({id:n.id.slice(0,512),text:n.text.slice(0,500),time:n.time}));
       profiles[name] = clean;
     }
     const active = typeof raw.active === 'string' && Object.hasOwn(profiles, raw.active) ? raw.active : names[0];

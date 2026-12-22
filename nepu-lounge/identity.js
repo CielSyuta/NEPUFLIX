@@ -31,7 +31,7 @@
     try {
       const url = new URL(raw, base);
       if (url.protocol === 'https:' && !url.username && !url.password && !url.port &&
-          /(^|\.)nepu\.(io|to)$/.test(url.hostname)) return url;
+          (window.nfDomains?.includes(url.hostname)||/(^|\.)nepu\.(io|to)$/.test(url.hostname))) return url;
     } catch {}
     return null;
   }

@@ -2,6 +2,23 @@ html[data-nf-recovery] body { background:#120e1a!important; color:#fbf7ff!import
 html[data-nf-recovery] body * { visibility:hidden!important; }
 html[data-nf-recovery] #nf-recovery,html[data-nf-recovery] #nf-recovery *,html[data-nf-recovery] [data-nf-continue],html[data-nf-recovery] [data-nf-continue] * { visibility:visible!important; }
 html[data-nf-recovery] [data-nf-ancestor]{transform:none!important;filter:none!important;overflow:visible!important;contain:none!important;position:static!important;}
+html.nl-enabled :is(.tab-pane,.tab-content,[role=tablist],[role=tabpanel],.episode-list,.list-episodes){scrollbar-width:thin;scrollbar-color:#76729355 transparent;overscroll-behavior:contain}
+html.nl-enabled [role=tablist]{overflow-x:hidden!important}
+html.nl-enabled .nf-episode-row{display:flex;align-items:center;gap:14px;padding:16px!important;border-radius:14px!important;background:#191b29!important;transition:background .18s,transform .18s}
+html.nl-enabled .nf-episode-row:hover{transform:translateY(-2px);background:#343354!important}
+html.nl-enabled .nf-episode-row::after{content:attr(data-progress);margin-left:auto;color:#bbb7ff;font-weight:700}
+html[data-nf-transition]:not([data-nf-recovery])::after{content:"";position:fixed;inset:0;background:black;z-index:2147483647;pointer-events:none}
+html.nl-enabled.nf-show .seasons{overflow:hidden!important;min-width:145px;background:#151522;border-radius:16px;padding:8px}
+html.nl-enabled.nf-show .seasons .nav{width:100%!important;overflow-x:hidden!important;scrollbar-width:none;display:grid;gap:6px}
+html.nl-enabled.nf-show .seasons .nav-link{padding:14px!important;border-radius:12px!important;transition:background .16s,color .16s}
+html.nl-enabled.nf-show .seasons .nav-link:is(.active,:hover){background:#beb6ff!important;color:#151223!important}
+html.nl-enabled.nf-show .episodes.tab-content{flex:1;min-width:0;background:transparent!important}
+html.nl-enabled.nf-show .tab-pane{padding:0 8px!important;scrollbar-width:thin}
+html.nl-enabled.nf-show .nf-episode-row{margin-bottom:8px;border:1px solid #ffffff10!important}
+html.nl-enabled.nf-show .nf-episode-row:hover{border-color:#c3bfff66!important}
+html.nl-enabled.nf-show :is(h1,h2){font-size:clamp(28px,3vw,48px);letter-spacing:-.035em}
+html.nl-enabled.nf-show .app-content img{border-radius:14px}
+html.nl-enabled.nf-show .app-content .btn{background:#c6beff!important;color:#161423!important;border-radius:14px!important;font-weight:700}
 #nf-recovery {position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 0%,#392438,#100d16 80%);font:17px/1.5 "Segoe UI",sans-serif;z-index:2147483630;text-align:center;padding:25px;box-sizing:border-box;color:white;}
 #nf-recovery h1{font-size:clamp(28px,4vw,56px);margin:0;max-width:850px;} #nf-recovery p{margin:0 0 8px;color:#d9cddd;}
 #nf-recovery a,.nf-return-pick a{color:#f6ccc8;text-decoration:underline;}

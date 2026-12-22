@@ -1,45 +1,42 @@
-# Windows edition 6.0
+# Windows 11 desktop guide
 
-## Install on a chosen drive
+## Install and update
 
-Run **NEPUFLIX-Setup-6.0.0.exe** and select **Browse** on the destination page. A folder such as `D:\Apps\NEPUFLIX` works. Setup installs for the current Windows account. Open **NEPUFLIX** from Start. Open **Extensions** in the launcher, enable browser Developer mode, choose **Load unpacked**, and select the installed `nepu-lounge` folder. The launcher can open that folder for you. Brave is the recommended browser.
+Download the installer from the [private release page](https://github.com/CielSyuta/NEPUFLIX/releases/tag/v7.0.0). Use the 64-bit Windows 11 version of the [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Setup installs for the current Windows user. Select Browse to choose a folder on any writable drive. Launch NEPUFLIX from Start. For updates, close the app and install over the same folder.
 
-If your browser already loads an earlier copy from another folder, export your library in the old extension first. Loading a new folder can create a different extension ID with separate storage. Import your backup into the new copy and keep just one NEPUFLIX extension active. An update to an existing folder takes effect after you click **Reload** in Extensions and refresh the Nepu tab.
+Version 7 embeds the player, catalog and extension in its own Windows window. If you used version 6, export your library inside the old browser extension first, then use Settings → Import backup in the new app. Import replaces the desktop library. Keep your backup private. The local WebView2 profile is in %LOCALAPPDATA%\NEPUFLIX\Desktop. Windows Installed Apps can remove the program while preserving that data.
 
-To remove the native app, choose **Uninstall NEPUFLIX** in Start or open **Settings → Apps → Installed apps**. Disable or remove the browser extension separately. Export any library you want to keep before removing that extension.
+## Playback and library
 
-## At the player
+- Choose a viewer at startup. Use the avatar to change viewers. Use the sliders menu to open Settings, Watchlist, history, the taste quiz and the weekly recap.
+- Select a season and episode to watch. Progress comes from this viewer's stored history. A watched label appears at 95 percent. Use F and Esc to enter and exit fullscreen. Use N for the next listed episode. Enable automatic advancement under Settings.
+- Use Notes above the video or Timestamp notes in the player menu. The app captures the time when the dialog opens. Save a comment of up to 500 characters. Select a saved timestamp to seek, or Delete to remove it. Each profile holds up to 500 notes across episodes.
+- Choose Audio output on the video page in Settings to route compatible HTML5 video. Use the desktop menu for Windows input and output settings or the volume mixer. Device availability depends on WebView2 and Windows. English auto captions use playback audio. Embedded third-party players can limit captions, output routing, notes and fullscreen.
+- Original player controls are opt-in under Settings. Trailer uses a title's supplied YouTube embed or a configured video ID. Paste a YouTube video link for other titles. Publishers can restrict embedding. Share copies Discord-formatted title and episode text with a search link that lets friends obtain fresh links for their sessions.
 
-- **Share** copies Discord-formatted title and episode text with a title-search link. Friends open a fresh playback link in their own session.
-- **Trailer** plays a YouTube link supplied by the title page or your build configuration. If none is listed, find an official trailer, copy its YouTube URL and paste it into the dialog. **Watch on YouTube** opens videos whose publisher restricts embedding.
-- **Audio output** in app Settings lists devices exposed by the browser for the current video. For embedded players, use **Audio output** in the launcher, start playback, and select the browser's device in Windows Volume mixer.
-- **Extensions** opens the selected browser’s extension manager so you can install or manage your preferred blocker or VPN. **Privacy** opens Brave Shields in Brave and privacy settings in the other supported browsers.
-- For **offline episodes**, use the publisher's Download action when the title offers one. The Watchlist stores bookmarks. The English automatic-caption model is bundled and runs locally on compatible players.
+## Desktop menu
 
-## When Nepu changes
+Press Ctrl + comma or choose Domains, extensions & Windows sound under Settings.
 
-The launcher and the extension's app icon check the configured homepage. A connection failure or server outage shows a red alert with **Retry** and **Check network status**. The status link opens [RAR Network Status](https://rar.to/). Browser verification responses continue in the selected browser. A successful home check cannot establish the availability of individual videos.
+- Domain selects one of the Nepu addresses from the bundled [RAR Network list](https://rar.to/). On network failure, choose Retry, another address, or Network status from the red screen. Site sessions and some saved links are domain-specific.
+- Clear image and disk cache removes WebView2's cached responses. Settings → Clear catalog cache clears the catalog snapshots. Library exports contain private links and notes.
+- Developer tools opens the embedded engine inspector. Settings → Developer tools displays local viewer data and optional playback diagnostics.
+- Load extension folder adds an unpacked extension to this app profile. Use the named menu entries to enable and disable it. WebView2 supports a subset of Chromium extension APIs. Browser-specific VPNs and extensions requiring a toolbar button may need a separate Windows client.
 
-On the site's “Homepage Go” screen, the skin retains the actual continuation button. If you started playback from a catalog card, the return banner lets you find that title again. Bookmarks, account pages, category directories and unrecognized routes can still use the original site controls. Use **Original page** from the app menu when diagnosing a layout change.
+## Customize
 
-## Settings for developers
+Edit nepu-lounge/build.json and restart. startupMusic controls the three-note opening. accent sets the tool dialog border. homeUrl sets the initial listed domain before a manual selection. statusUrl sets the HTTPS status link. nativeSections lists page families where the site supplies the controls. trailerIds maps exact titles to eleven-character YouTube video IDs. Theme palettes live in themes.css and watch-themes.css. The pet behavior lives in pets.js.
 
-**Clear catalog cache** removes downloaded catalog snapshots for this extension and clears its in-memory detail and browse caches. **Developer tools** shows the current viewer's saved and recent titles. Enable **Debug mode** there for route type, connectivity, player and cache counts.
-
-Edit `nepu-lounge/build.json` to customize your distribution. `homeUrl` and `statusUrl` take HTTPS URLs. Set `startupMusic` to false to silence the launcher's three-note opening. `accent` sets the tools dialog border. `nativeSections` lists top-level page families where Nepu supplies the content and controls. `trailerIds` maps exact display titles to 11-character YouTube IDs. Example:
-
-```json
-{"trailerIds":{"Example series":"abcdefghijk"}}
-```
-
-Edit the existing file and keep the other fields. Theme palettes and pets live in `themes.css`, `watch-themes.css` and `pets.js`. Changing to a new domain also requires updating the extension's match patterns, host permissions, connection policy, launcher allowlist and safe-link validation, then reloading the extension. This limits where the extension can run.
+When the official list changes, update domains.js and every content-script and web-accessible-resource match list in manifest.json together. Review new origins before adding them. The bundled list excludes the separate ROM emulator.
 
 ## Rebuild
 
-On Windows, install Inno Setup 7 and run the following in PowerShell from the repository root. The build uses the Windows .NET Framework compiler, generates the wizard artwork from the project logo, and compiles both the native launcher and installer.
+Install Inno Setup 7. From the repository root, run the following in PowerShell.
 
-```powershell
+~~~powershell
 .\installer\build.ps1 -Compiler 'C:\Path\To\ISCC.exe'
-```
+~~~
 
-The installer appears in the parent directory of the repository. To run the browser tests, install Node.js 24, run `npm install --ignore-scripts` and `npm test`. The browser UI and launcher are independent of paid model services. The local recommendation calculation and viewer data format are described in [How NEPUFLIX works](HOW-IT-WORKS.md).
+The build fetches the pinned Microsoft WebView2 SDK from NuGet, checks its SHA-256, compiles the Windows application using the .NET Framework compiler and writes the installer in the parent directory. For a local build without packaging, run .\source\desktop-build.ps1 and launch NEPUFLIX.exe beside the generated DLLs and nepu-lounge folder.
+
+Use Node.js 24 and run npm install --ignore-scripts followed by npm test. On Windows, run .\tests\desktop.ps1 after compilation for the WebView2 fixture check. The optional -Live switch loads public Nepu pages with a disposable profile and prints catalog and image counts.

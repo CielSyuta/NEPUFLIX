@@ -280,6 +280,9 @@ input[type="range"]:is(:enabled:hover, :focus-visible)::-webkit-slider-thumb { t
 }
 .upnext > div span { color: #ffffffb8; font-size: .85em; }
 .upnext button .ico, .drawer button .ico { width: 1.25em; height: 1.25em; filter: none; }
+.drawer:hover{scrollbar-color:#bcb3ff66 transparent}
+.drawer a{transition:background .18s,transform .18s}
+.drawer a:hover{transform:translateX(2px);background:#8377cd33}
 .drawer {
   z-index: 2;
   width: clamp(340px, 26cqw, 530px);
@@ -288,7 +291,7 @@ input[type="range"]:is(:enabled:hover, :focus-visible)::-webkit-slider-thumb { t
   overscroll-behavior: contain;
   scroll-padding-top: 4.3em;
   scrollbar-width: thin;
-  scrollbar-color: #fff4 transparent;
+  scrollbar-color: transparent transparent;
   padding: 0 .68em .68em;
   font-size: .94em;
 }

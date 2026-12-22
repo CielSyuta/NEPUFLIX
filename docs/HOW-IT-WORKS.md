@@ -2,9 +2,7 @@
 
 ## One window, two parts
 
-The Windows picker is a small C# WinForms application built with the .NET Framework compiler. It looks for known Chromium executable names in the standard Program Files and per-user application directories. Brave is first. The only preference the picker saves is a browser ID under `%LOCALAPPDATA%\NEPUFLIX\browser.txt`. It resolves the path again on each run and launches a fixed HTTPS destination in app mode. No browser security settings, profiles or startup entries are changed.
-
-The interface runs as a Manifest V3 extension on the HTTPS Nepu.io and Nepu.to domains. The extension button opens a separate window directly. The service worker remembers its window ID for the session so a second click can focus it. Browsers partition extension storage by profile. This is why you can use the same library in regular Brave and the Brave app, and why moving to another browser requires a viewer export.
+The Windows 11 app hosts WebView2 in a C# WinForms window. A dedicated profile keeps the catalog, library and extension data separate from installed browsers. On startup the app loads its bundled interface with AddBrowserExtensionAsync. The window owns the fullscreen bounds, while the player restores theater layout for the intended next episode. The desktop menu can change the selected Nepu address even during an outage.
 
 ## Quick catalog transitions
 

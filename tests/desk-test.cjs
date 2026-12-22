@@ -84,7 +84,7 @@ test('Extension action opens or focuses a single Lounge window and leaves speech
     windows:{create:async o=>{created=o;return {id:71}},get:async id=>({id,type:'popup',state:'minimized'}),update:async (id,o)=>updated={id,...o}}};
   vm.runInNewContext(read(manifest.background.service_worker),{chrome,importScripts:n=>imported.push(n)});
   await listener();
-  assert.deepEqual(imported,['voice-worker.js','files.js']);assert.equal(created.url,'chrome-extension://id/launch.html');
+  assert.deepEqual(imported,['domains.js','voice-worker.js','files.js']);assert.equal(created.url,'chrome-extension://id/launch.html');
   assert.equal(created.type,'popup');assert.equal(session.loungeWindow,71);
   await listener();assert.deepEqual(updated,{id:71,focused:true,state:'maximized'});
   assert.equal(message({type:'open-lounge'},{id:'wrong'},()=>{}),undefined);

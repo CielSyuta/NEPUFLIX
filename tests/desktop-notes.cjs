@@ -1,0 +1,28 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {JSDOM}=require('jsdom');
+test('Timestamp notes belong to one viewer and episode, seek on click and survive import',async t=>{
+  const w=new JSDOM('<main><h1>Example</h1><video></video></main>',{url:'https://nepu.io/show/example/season/1/episode/3',runScripts:'outside-only'}).window;
+  t.after(()=>w.close());
+  const read=file=>fs.readFileSync('nepu-lounge/'+file,'utf8');
+  w.chrome={storage:{local:{get:async()=>({}),set:async()=>{}}},runtime:{getURL:x=>x}};
+  w.fetch=async()=>({json:async()=>({})});
+  for(const f of ['identity.js','taste.js','viewer.js','lounge.js','studio.js'])w.eval(read(f));
+  const api=await w.__nepuLoungeReady;
+  const ui=w.document.createElement('div').attachShadow({mode:'open'});
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+  w.HTMLDialogElement.prototype.close=function(){this.remove()};
+  const v=w.document.querySelector('video');v.currentTime=85;
+  const studio=w.__nfStudio({api,ui,state:{},watch:{video:()=>v}});
+  studio.action('notes');
+  ui.querySelector('textarea').value='Rewatch this scene';
+  [...ui.querySelectorAll('button')].find(b=>b.textContent==='Save at 1:25').click();
+  const data=api.validate(api.getData());
+  assert.equal(data.profiles.You.notes[0].text,'Rewatch this scene');
+  v.currentTime=12;
+  [...ui.querySelectorAll('button')].find(b=>b.textContent==='1:25').click();
+  assert.equal(v.currentTime,85);
+  w.history.pushState({},'','/show/example/season/1/episode/4');
+  studio.action('notes');assert(!ui.textContent.includes('Rewatch this scene'));
+});

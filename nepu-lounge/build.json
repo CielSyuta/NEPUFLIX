@@ -4,5 +4,5 @@
   "statusUrl": "https://rar.to/",
   "homeUrl": "https://nepu.io/",
   "trailerIds": {},
-  "nativeSections": ["categories","collections","discovery","playlists","ebooks","calendar","history","profile","user","serie","series","login","register","settings","account"]
+  "nativeSections": ["categories","collections","discovery","playlists","ebooks","calendar","history","feeds","ebook","profile","user","serie","series","login","register","settings","account"]
 }

@@ -2,7 +2,7 @@ param([string]$Compiler = 'ISCC.exe', [switch]$SmokeTest)
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
-  & ..\source\build.ps1
+  & ..\source\desktop-build.ps1
   Add-Type -AssemblyName System.Drawing
   $cover = New-Object Drawing.Bitmap 328, 628
   $g = [Drawing.Graphics]::FromImage($cover)
@@ -21,7 +21,7 @@ try {
   $height=[int](285*$logo.Height/$logo.Width)
   $g.DrawImage($logo,21,(270-$height/2),285,$height)
   $font=[Drawing.Font]::new('Segoe UI',12)
-  $g.DrawString('WINDOWS EDITION   /   06',$font,[Drawing.Brushes]::MistyRose,22,574)
+  $g.DrawString('WINDOWS EDITION   /   07',$font,[Drawing.Brushes]::MistyRose,22,574)
   $cover.Save((Join-Path $PSScriptRoot 'cover.bmp'),[Drawing.Imaging.ImageFormat]::Bmp)
   $font.Dispose(); $logo.Dispose(); $pen.Dispose(); $gradient.Dispose(); $g.Dispose(); $cover.Dispose()
   $flags=@('/Qp')

@@ -1,26 +1,215 @@
 {
   "manifest_version": 3,
   "name": "NEPUFLIX",
-  "version": "6.0.0",
-  "icons":{"16":"star16.png","48":"star48.png","128":"star128.png"},
-  "action":{"default_title":"Open NEPUFLIX"},
+  "version": "7.0.0",
+  "icons": {
+    "16": "star16.png",
+    "48": "star48.png",
+    "128": "star128.png"
+  },
+  "action": {
+    "default_title": "Open NEPUFLIX"
+  },
   "description": "A personal Nepu player with local recommendations, themes, animated pets, Friday recaps and offline English auto captions.",
-  "permissions": ["storage"],
-  "background": {"service_worker": "background.js"},
-  "host_permissions": ["https://nepu.io/*","https://nepu.to/*"],
-  "content_security_policy": {"extension_pages":"script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://nepu.io https://nepu.to"},
-  "content_scripts": [{
-    "matches": ["https://nepu.io/*", "https://*.nepu.io/*", "https://nepu.to/*", "https://*.nepu.to/*"],
-    "js": ["identity.js", "taste.js", "local-defaults.js", "viewer.js", "lounge.js", "icons.js", "catalog.js", "recommend.js", "suggestions.js", "captions.js", "voice.js", "site.js", "desk.js", "pets.js", "personalize.js", "studio.js", "app.js"],
-    "css": ["site.css","watch-themes.css"],
-    "run_at": "document_idle",
-    "all_frames": false
-  },{
-    "matches": ["https://nepu.io/*", "https://*.nepu.io/*", "https://nepu.to/*", "https://*.nepu.to/*"],
-    "js": ["recovery.js"], "css": ["native.css"], "run_at": "document_start"
-  }],
-  "web_accessible_resources": [{
-    "resources": ["app.css", "themes.css", "personalize.css", "nepuflix.png", "player.css", "suggestions.css","watch-themes.css","build.json"],
-    "matches": ["https://nepu.io/*", "https://*.nepu.io/*", "https://nepu.to/*", "https://*.nepu.to/*"]
-  }]
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://nepu.io/*",
+    "https://nepu.to/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://nepu.io https://nepu.to"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://nepu.io/*",
+        "https://*.nepu.io/*",
+        "https://nepu.to/*",
+        "https://*.nepu.to/*",
+        "https://nepu.net/*",
+        "https://nepu.is/*",
+        "https://nepu.us/*",
+        "https://nepu.sh/*",
+        "https://nepu.cx/*",
+        "https://nep.is/*",
+        "https://nepu.jp/*",
+        "https://nepu.mx/*",
+        "https://nepustream.tv/*",
+        "https://nepu.pw/*",
+        "https://nepu.app/*",
+        "https://nepu.boo/*",
+        "https://nepu.xyz/*",
+        "https://nepu.cc/*",
+        "https://nepu.beer/*",
+        "https://nepu.xn--6frz82g/*",
+        "https://4k.beer/*",
+        "https://homework.best/*",
+        "https://nep.bet/*",
+        "https://nepu.christmas/*",
+        "https://nepu.casa/*",
+        "https://wiki.courses/*",
+        "https://123nepu.com/*",
+        "https://nepu.ing/*",
+        "https://nepu.meme/*",
+        "https://nepu.im/*",
+        "https://nepu.lat/*",
+        "https://nepu.garden/*",
+        "https://homework.garden/*",
+        "https://123nepu.net/*",
+        "https://inepu.net/*",
+        "https://nepu.rest/*",
+        "https://nepu.quest/*",
+        "https://nepu.surf/*",
+        "https://homework.org.im/*",
+        "https://4k.surf/*",
+        "https://123nepu.org/*",
+        "https://123nepu.top/*",
+        "https://inepu.top/*"
+      ],
+      "js": [
+        "domains.js",
+        "identity.js",
+        "taste.js",
+        "local-defaults.js",
+        "viewer.js",
+        "lounge.js",
+        "icons.js",
+        "catalog.js",
+        "recommend.js",
+        "suggestions.js",
+        "captions.js",
+        "voice.js",
+        "site.js",
+        "desk.js",
+        "pets.js",
+        "personalize.js",
+        "studio.js",
+        "app.js"
+      ],
+      "css": [
+        "site.css",
+        "watch-themes.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://nepu.io/*",
+        "https://*.nepu.io/*",
+        "https://nepu.to/*",
+        "https://*.nepu.to/*",
+        "https://nepu.net/*",
+        "https://nepu.is/*",
+        "https://nepu.us/*",
+        "https://nepu.sh/*",
+        "https://nepu.cx/*",
+        "https://nep.is/*",
+        "https://nepu.jp/*",
+        "https://nepu.mx/*",
+        "https://nepustream.tv/*",
+        "https://nepu.pw/*",
+        "https://nepu.app/*",
+        "https://nepu.boo/*",
+        "https://nepu.xyz/*",
+        "https://nepu.cc/*",
+        "https://nepu.beer/*",
+        "https://nepu.xn--6frz82g/*",
+        "https://4k.beer/*",
+        "https://homework.best/*",
+        "https://nep.bet/*",
+        "https://nepu.christmas/*",
+        "https://nepu.casa/*",
+        "https://wiki.courses/*",
+        "https://123nepu.com/*",
+        "https://nepu.ing/*",
+        "https://nepu.meme/*",
+        "https://nepu.im/*",
+        "https://nepu.lat/*",
+        "https://nepu.garden/*",
+        "https://homework.garden/*",
+        "https://123nepu.net/*",
+        "https://inepu.net/*",
+        "https://nepu.rest/*",
+        "https://nepu.quest/*",
+        "https://nepu.surf/*",
+        "https://homework.org.im/*",
+        "https://4k.surf/*",
+        "https://123nepu.org/*",
+        "https://123nepu.top/*",
+        "https://inepu.top/*"
+      ],
+      "js": [
+        "recovery.js"
+      ],
+      "css": [
+        "native.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "app.css",
+        "themes.css",
+        "personalize.css",
+        "nepuflix.png",
+        "player.css",
+        "suggestions.css",
+        "watch-themes.css",
+        "build.json"
+      ],
+      "matches": [
+        "https://nepu.io/*",
+        "https://*.nepu.io/*",
+        "https://nepu.to/*",
+        "https://*.nepu.to/*",
+        "https://nepu.net/*",
+        "https://nepu.is/*",
+        "https://nepu.us/*",
+        "https://nepu.sh/*",
+        "https://nepu.cx/*",
+        "https://nep.is/*",
+        "https://nepu.jp/*",
+        "https://nepu.mx/*",
+        "https://nepustream.tv/*",
+        "https://nepu.pw/*",
+        "https://nepu.app/*",
+        "https://nepu.boo/*",
+        "https://nepu.xyz/*",
+        "https://nepu.cc/*",
+        "https://nepu.beer/*",
+        "https://nepu.xn--6frz82g/*",
+        "https://4k.beer/*",
+        "https://homework.best/*",
+        "https://nep.bet/*",
+        "https://nepu.christmas/*",
+        "https://nepu.casa/*",
+        "https://wiki.courses/*",
+        "https://123nepu.com/*",
+        "https://nepu.ing/*",
+        "https://nepu.meme/*",
+        "https://nepu.im/*",
+        "https://nepu.lat/*",
+        "https://nepu.garden/*",
+        "https://homework.garden/*",
+        "https://123nepu.net/*",
+        "https://inepu.net/*",
+        "https://nepu.rest/*",
+        "https://nepu.quest/*",
+        "https://nepu.surf/*",
+        "https://homework.org.im/*",
+        "https://4k.surf/*",
+        "https://123nepu.org/*",
+        "https://123nepu.top/*",
+        "https://inepu.top/*"
+      ]
+    }
+  ]
 }

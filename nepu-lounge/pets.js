@@ -172,7 +172,7 @@ window.__nfPets = function (ui) {
   }
   function sync() {
     const hide = !enabled || document.hidden || !!document.fullscreenElement ||
-      !root.classList.contains('nl-app-active') || root.classList.contains('nl-cinema') ||
+      (!root.classList.contains('nl-app-active')&&!root.classList.contains('nl-watching')) ||
       !!(modal && !modal.hidden) || innerWidth < 280 || innerHeight < 230;
     if (stage.hidden === hide) return;
     stage.hidden = hide;
@@ -183,6 +183,8 @@ window.__nfPets = function (ui) {
       schedule();
     }
   }
+  document.addEventListener('playing',()=>{if(!stage.hidden&&!calm?.matches){place(12,120,true);play('spark')}},true);
+  document.addEventListener('ended',()=>{if(!stage.hidden&&!calm?.matches)play('dance')},true);
   stage.addEventListener('pointerdown', ev => {
     if (ev.button !== 0 || !ev.isPrimary) return;
     const rect = stage.getBoundingClientRect();

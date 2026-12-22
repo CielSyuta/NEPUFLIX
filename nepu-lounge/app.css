@@ -1,3 +1,17 @@
+#nf-filter{background:#191925;color:#fff;padding:14px 18px;border:1px solid #ffffff30;border-radius:14px;width:min(100%,540px);margin:10px 0 24px;font:inherit}
+.app .art .fallback{padding:14%;text-align:center;font-size:clamp(15px,1.4vw,28px);background:linear-gradient(140deg,#322c52,#151522);color:#e4e1ff}
+.app .art img{position:absolute;inset:0;z-index:1}
+.app .art :is(.tag,.start,.progress){z-index:2}
+.app .people-page{background:radial-gradient(ellipse at top,#292743,#101018 75%);border-radius:28px}
+.app .people button:hover{transform:translateY(-5px) scale(1.04)}
+.app .episode-list a:hover{background:#a59bff25;transform:translateX(3px)}
+.nf-studio p span{display:inline-block;max-width:60%;padding:10px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+.app :is(.collection,.people-page,.dialog){animation:nf-arrive .22s ease-out}
+.app :is(button,.episode-list a){transition:transform .18s,background .18s}
+.app button:active{transform:scale(.96)}
+@keyframes nf-arrive{from{opacity:0;transform:translateY(8px)}}
+}
 /* Shared viewport and navigation */
 :host { font-size:16px; color-scheme:dark; }
 * { box-sizing:border-box; }

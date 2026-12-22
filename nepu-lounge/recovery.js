@@ -1,5 +1,12 @@
 // Attach a new presentation to Nepu's actual, user-operated continuation link.
 (() => {
+  try{
+    const handoff=JSON.parse(sessionStorage.getItem('nepu-lounge-next-view'));
+    if(handoff?.until>Date.now()&&/^\/(show|movie|watch)\//.test(location.pathname)){
+      document.documentElement.dataset.nfTransition='1';
+      setTimeout(()=>document.documentElement.removeAttribute('data-nf-transition'),6500);
+    }
+  }catch{}
   const key = 'nf-last-play-v1';
   const currentPick = () => {
     try {

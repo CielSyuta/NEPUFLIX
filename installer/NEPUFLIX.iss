@@ -1,7 +1,7 @@
 [Setup]
 AppId=NEPUFLIX.Desktop
 AppName=NEPUFLIX
-AppVersion=6.0.0
+AppVersion=7.0.0
 AppPublisher=NEPUFLIX
 DefaultDirName={localappdata}\Programs\NEPUFLIX
 DefaultGroupName=NEPUFLIX
@@ -22,10 +22,14 @@ SolidCompression=yes
 CreateUninstallRegKey=no
 OutputBaseFilename=NEPUFLIX-Setup-Test
 #else
-OutputBaseFilename=NEPUFLIX-Setup-6.0.0
+OutputBaseFilename=NEPUFLIX-Setup-7.0.0
 #endif
 
 [Files]
+Source: "..\Microsoft.Web.WebView2.Core.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\Microsoft.Web.WebView2.WinForms.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\WebView2Loader.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\WebView2-LICENSE.txt"; DestDir: "{app}"
 Source: "..\NEPUFLIX.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\nepu-lounge\*"; DestDir: "{app}\nepu-lounge"; Excludes: "_metadata\*,*.pem,*.config"; Flags: recursesubdirs ignoreversion
 Source: "..\README.md"; DestDir: "{app}"
@@ -41,9 +45,9 @@ Name: "{group}\Uninstall NEPUFLIX"; Filename: "{uninstallexe}"
 WelcomeLabel1=Install NEPUFLIX
 WelcomeLabel2=Bring your library, watchlist and viewing room to Windows.%n%nChoose a drive and folder on the next screen.
 FinishedHeadingLabel=NEPUFLIX is ready
-FinishedLabel=Open NEPUFLIX from Start. Choose your browser and use Extensions to load the installed nepu-lounge folder.
+FinishedLabel=Open NEPUFLIX directly from Start. Press Ctrl+, for domains and Windows settings.
 UninstallAppFullTitle=Remove NEPUFLIX
-ConfirmUninstall=Remove NEPUFLIX from this device? Your browser library and exported viewer profiles stay in place.
+ConfirmUninstall=Remove NEPUFLIX from this device? Your local library and exported viewer profiles stay in place.
 
 [Code]
 procedure InitializeUninstallProgressForm;

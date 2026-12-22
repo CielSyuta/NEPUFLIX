@@ -1,4 +1,5 @@
 'use strict';
+importScripts('domains.js');
 importScripts('voice-worker.js');
 importScripts('files.js');
 async function openLounge(){

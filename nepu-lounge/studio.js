@@ -1,4 +1,4 @@
-window.__nfStudio = function({api,ui,state,desk,details,toast}) {
+window.__nfStudio = function({api,ui,state,desk,details,toast,watch}) {
   let config={statusUrl:'https://rar.to/',trailerIds:{}};
   const pref='nepuflix-studio-v1';
   let prefs={};
@@ -41,6 +41,7 @@ window.__nfStudio = function({api,ui,state,desk,details,toast}) {
   async function trailer(item){
     await build;
     const dlg=panel('Trailer');
+    watch.video()?.pause();
     const title=item?.title||document.title;
     dlg.append(make('p',title));
     const slot=make('div');dlg.append(slot);
@@ -67,7 +68,7 @@ window.__nfStudio = function({api,ui,state,desk,details,toast}) {
   }
   async function output(){
     const dlg=panel('Audio output'),status=make('p');
-    dlg.append(status);const video=document.querySelector('video');
+    dlg.append(status);const video=watch.video()||document.querySelector('video');
     if(!video?.setSinkId||!navigator.mediaDevices?.enumerateDevices){status.textContent='Open Audio output in the Windows launcher to route this browser to a speaker or headset.';return}
     try {
       const devices=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audiooutput'&&d.deviceId&&d.deviceId!=='default');
@@ -104,7 +105,37 @@ window.__nfStudio = function({api,ui,state,desk,details,toast}) {
     alert.append('OFFLINE   ·   Check your connection or the current Nepu domain.   ',link);document.body.append(alert);
   }
   window.addEventListener('online',connection);window.addEventListener('offline',connection);connection();
+  function notes(){
+    const video=watch.video();
+    if(!video){toast('Open a playable episode to add notes.');return}
+    const id=window.__nlIdentity.key(api.current()).slice(0,512);
+    const profile=api.profile(), time=Math.floor(video.currentTime);
+    const dlg=panel('Episode notes'), field=make('textarea'), list=make('div');
+    const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+    field.placeholder='Note at '+stamp(time);field.maxLength=500;
+    function display(){
+      list.replaceChildren();
+      for(const note of profile.notes.filter(n=>n.id===id).sort((a,b)=>a.time-b.time)){
+        const row=make('p');
+        row.append(button(stamp(note.time),()=>{video.currentTime=note.time;dlg.close()}),make('span',note.text),
+          button('Delete',()=>{profile.notes=profile.notes.filter(n=>n!==note);api.write();display()}));
+        list.append(row);
+      }
+    }
+    dlg.append(field,button('Save at '+stamp(time),()=>{
+      if(!field.value.trim())return;
+      if(profile.notes.length>=500){toast('Remove an older note first.');return}
+      profile.notes.push({id,time,text:field.value.trim()});field.value='';api.write();display();
+    }),list);display();field.focus();
+  }
+  ready.then(()=>{if(prefs.stock)watch.stock(true)});
   function action(id){
+    if(id==='notes'){notes();return true}
+    if(id==='controls'){
+      const on=!prefs.stock;save('stock',on);
+      watch.stock(on);
+      toast('Original controls '+(on?'enabled':'disabled'));return true
+    }
     if(!['trailer','share','audio','developer','cache'].includes(id))return false;
     const item=state.modal?.item||api.current();
     if(id==='trailer')trailer(item);else if(id==='share')share(item);else if(id==='audio')output();else if(id==='developer')tools();else if(id==='cache')clearCache();else return false;
